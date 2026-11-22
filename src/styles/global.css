@@ -213,6 +213,10 @@ textarea {
   background: var(--n-50);
 }
 
+.sem-quebra {
+  white-space: nowrap;
+}
+
 .titulo-menor {
   font-size: var(--t-3);
   line-height: 1.05;
@@ -888,7 +892,7 @@ textarea {
   cursor: pointer;
 }
 
-.campo .marcacao input {
+.marcacao input[type='checkbox'] {
   width: 1.5rem;
   height: 1.5rem;
   min-height: 1.5rem;

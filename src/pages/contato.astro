@@ -20,7 +20,10 @@ import { MOTIVOS, TAMANHOS } from '../../shared/validacao';
   <section class="secao" aria-label="Formulário de orçamento">
     <div class="conteiner duas-colunas">
       <div>
-        <form class="formulario" action="/api/contato" method="post" novalidate data-formulario>
+        <noscript>
+          <p class="aviso">Para usar o formulário, ative o JavaScript ou chame no WhatsApp ao lado.</p>
+        </noscript>
+        <form class="formulario" method="post" novalidate data-formulario>
           <div class="aviso aviso--info" role="status" data-rascunho hidden>
             <strong>Recuperamos o que você tinha escrito.</strong>
             <button class="link-acao" type="button" data-limpar>Limpar formulário</button>
@@ -132,9 +135,9 @@ import { MOTIVOS, TAMANHOS } from '../../shared/validacao';
         </div>
       </div>
 
-      <aside class="pilha" aria-labelledby="titulo-direto">
+      <aside class="pilha" aria-labelledby="titulo-direto" data-lateral>
         <h2 class="titulo-menor" id="titulo-direto">Prefere falar direto?</h2>
-        <p class="introducao">Chame no WhatsApp {ESTUDIO.telefone} e mande fotos de referência por lá.</p>
+        <p class="introducao">Chame no WhatsApp <span class="sem-quebra">{ESTUDIO.telefone}</span> e mande fotos de referência por lá.</p>
         <p><a class="botao botao--contorno" href={WHATSAPP_ORCAMENTO} rel="noopener noreferrer"><Icone nome="mensagem" /> Chamar no WhatsApp</a></p>
         <p>Seus dados servem só para responder este pedido. <a href="/privacidade">Veja como cuidamos deles</a>.</p>
       </aside>

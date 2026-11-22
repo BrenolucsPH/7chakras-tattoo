@@ -6,16 +6,17 @@ interface Props {
   trabalho: Trabalho;
   destaque?: boolean;
   ampliavel?: boolean;
+  prioridade?: boolean;
 }
 
-const { trabalho, destaque = false, ampliavel = false } = Astro.props;
+const { trabalho, destaque = false, ampliavel = false, prioridade = false } = Astro.props;
 const ampliada = ampliavel
   ? await getImage({ src: trabalho.imagem, width: Math.min(1400, trabalho.imagem.width), format: 'webp', quality: 80 })
   : null;
 const detalhe = `${trabalho.estilo}, ${REGIOES[trabalho.regiao].toLowerCase()}`;
 const tamanhos = destaque
-  ? '(min-width: 1216px) 592px, (min-width: 768px) 48vw, calc(100vw - 32px)'
-  : '(min-width: 1216px) 288px, (min-width: 768px) 23vw, calc(50vw - 20px)';
+  ? '(min-width: 1216px) 592px, (min-width: 768px) 48vw, 70vw'
+  : '(min-width: 1216px) 288px, (min-width: 768px) 23vw, 36vw';
 ---
 
 <li class:list={['trabalho', { 'trabalho--destaque': destaque }]} data-regiao={trabalho.regiao}>
@@ -33,10 +34,11 @@ const tamanhos = destaque
         alt={trabalho.alt}
         formats={['avif', 'webp']}
         fallbackFormat="webp"
-        widths={destaque ? [400, 640, 960, 1200] : [240, 360, 480, 640]}
+        widths={destaque ? [360, 520, 720, 960, 1200] : [200, 280, 400, 560]}
         sizes={tamanhos}
-        quality={70}
-        loading="lazy"
+        quality={60}
+        loading={prioridade ? 'eager' : 'lazy'}
+        fetchpriority={prioridade ? 'high' : undefined}
         decoding="async"
       />
     </span>

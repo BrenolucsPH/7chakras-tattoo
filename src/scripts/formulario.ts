@@ -217,6 +217,7 @@ function iniciar(formulario: HTMLFormElement): void {
         linkSucesso.href = `${linkSucesso.dataset.base}?text=${encodeURIComponent(texto)}`;
         formulario.hidden = true;
         if (introducao) introducao.hidden = true;
+        document.querySelector<HTMLElement>('[data-lateral]')?.setAttribute('hidden', '');
         sucesso.hidden = false;
         sucessoTitulo.focus();
         return;

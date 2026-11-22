@@ -48,7 +48,7 @@ const regioes = (Object.keys(REGIOES) as Regiao[]).filter((r) => TRABALHOS.some(
             </p>
             <ul class="grade-trabalhos" data-galeria>
               {TRABALHOS.map((trabalho, i) => (
-                <CartaoTrabalho trabalho={trabalho} destaque={i === 0} ampliavel />
+                <CartaoTrabalho trabalho={trabalho} destaque={i === 0} prioridade={i === 0} ampliavel />
               ))}
             </ul>
           </>
