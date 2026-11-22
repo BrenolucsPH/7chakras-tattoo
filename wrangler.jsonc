@@ -1,0 +1,64 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "7chakras-tattoo-dev",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+  "observability": { "enabled": true },
+  "triggers": { "crons": ["*/15 * * * *"] },
+  "vars": {
+    "AMBIENTE": "desenvolvimento",
+    "ORIGENS_PERMITIDAS": "http://localhost:8787,http://127.0.0.1:8787,http://localhost:4321"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "7chakras-dev",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "env": {
+    "homologacao": {
+      "name": "7chakras-tattoo-homologacao",
+      "workers_dev": true,
+      "triggers": { "crons": ["*/15 * * * *"] },
+      "vars": {
+        "AMBIENTE": "homologacao",
+        "ORIGENS_PERMITIDAS": "https://SUBSTITUIR-HOMOLOGACAO.workers.dev"
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "7chakras-homologacao",
+          "database_id": "SUBSTITUIR-ID-D1-HOMOLOGACAO",
+          "migrations_dir": "migrations"
+        }
+      ]
+    },
+    "producao": {
+      "name": "7chakras-tattoo",
+      "workers_dev": false,
+      "triggers": { "crons": ["*/15 * * * *"] },
+      "vars": {
+        "AMBIENTE": "producao",
+        "ORIGENS_PERMITIDAS": "https://SUBSTITUIR-DOMINIO"
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "7chakras-producao",
+          "database_id": "SUBSTITUIR-ID-D1-PRODUCAO",
+          "migrations_dir": "migrations"
+        }
+      ]
+    }
+  }
+}

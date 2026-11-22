@@ -1,0 +1,17 @@
+# Segredos do Worker em desenvolvimento. Copie para .dev.vars (opcional).
+# Em homologação e produção, cadastre com: npx wrangler secret put NOME --env producao
+
+# Texto aleatório com 32 caracteres ou mais. Gere com: node -e "console.log(crypto.randomUUID()+crypto.randomUUID())"
+IP_HASH_SECRET=
+
+# Chave da Resend. Sem ela, em desenvolvimento, o pedido fica salvo como pendente.
+RESEND_API_KEY=
+
+# E-mail do estúdio que recebe os pedidos.
+EMAIL_DESTINO=
+
+# Remetente de um domínio verificado na Resend. Exemplo: Site 7Chakras <site@seudominio.com.br>
+EMAIL_REMETENTE=
+
+# Opcional: webhook que recebe alerta quando pedidos ficam sem entrega.
+ALERTA_WEBHOOK_URL=
