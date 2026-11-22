@@ -207,7 +207,7 @@ Contagem das 141 regras: **96 Atendidas, 13 Parciais, 0 Não atendidas e 32 Não
 | Falha | Severidade | Como reproduzir | Correção | Status |
 | --- | --- | --- | --- | --- |
 | Propriedades herdadas passavam pela lista de notas em `/api/vitais` e geravam erro 500 | Baixa | `POST /api/vitais` com `{"rota":"/","metrica":"LCP","nota":"constructor"}` | `Object.hasOwn` e teste | Corrigida |
-| Caminho da URL ia para o log de erro e poderia conter dado pessoal | Baixa | Provocar erro em URL com texto livre | Caminho removido do log | Corrigida |
+| Caminho da URL era gravado no log de erro e poderia conter dado pessoal | Baixa | Provocar erro em URL com texto livre | Caminho removido do log | Corrigida |
 | Tentativas feitas durante o bloqueio inflavam a contagem seguinte | Baixa | Insistir durante o bloqueio | Contagem congelada no bloqueio | Corrigida |
 | HSTS com `includeSubDomains` poderia derrubar subdomínios sem HTTPS | Baixa | Publicar em domínio com subdomínio HTTP | Diretiva removida | Corrigida |
 
