@@ -1,0 +1,133 @@
+---
+import { Picture } from 'astro:assets';
+import CartaoTrabalho from '../components/CartaoTrabalho.astro';
+import Endereco from '../components/Endereco.astro';
+import { ESTUDIO } from '../data/estudio';
+import { TRABALHOS } from '../data/trabalhos';
+import Base from '../layouts/Base.astro';
+import retrato from '../assets/junior-sparcks.jpg';
+import poseidon from '../assets/trabalhos/poseidon.jpg';
+
+const destaques = TRABALHOS.filter((t) => t.id !== 'poseidon' && t.id !== 'gueixa').slice(0, 5);
+---
+
+<Base
+  titulo="7Chakras Tattoo | Blackwork e fineline em Igarapé (MG)"
+  descricao="Ateliê privado de tatuagem em Igarapé (MG). Blackwork e fineline com Júnior Sparcks. Veja os trabalhos e peça seu orçamento."
+>
+  <section class="abertura" aria-labelledby="titulo-abertura">
+    <div class="abertura__grade">
+      <div class="abertura__texto">
+        <h1 class="abertura__titulo" id="titulo-abertura">
+          <span>Torne-te</span>
+          <span>quem</span>
+          <span>tu és</span>
+        </h1>
+        <p class="abertura__descricao">
+          Blackwork e fineline com {ESTUDIO.tatuador}, em ateliê privado em Igarapé (MG).
+        </p>
+        <div class="abertura__acoes" data-esconde-barra>
+          <a class="botao" href="/contato">Pedir orçamento</a>
+          <a class="link-acao" href="/trabalhos">Ver trabalhos</a>
+        </div>
+      </div>
+      <div class="abertura__foto">
+        <Picture
+          src={poseidon}
+          alt="Braço fechado em preto e cinza com o rosto de Poseidon, feito por Júnior Sparcks."
+          formats={['avif', 'webp']}
+          fallbackFormat="webp"
+          widths={[420, 640, 860, 1100]}
+          sizes="(min-width: 1024px) 39vw, 100vw"
+          quality={68}
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="titulo-trabalhos">
+    <div class="conteiner">
+      <h2 class="secao__titulo" id="titulo-trabalhos">Tatuagens feitas no ateliê</h2>
+      <ul class="grade-trabalhos">
+        {destaques.map((trabalho, i) => <CartaoTrabalho trabalho={trabalho} destaque={i === 0} />)}
+      </ul>
+      <p class="fim-de-secao"><a class="botao botao--contorno" href="/trabalhos">Ver todos os trabalhos</a></p>
+    </div>
+  </section>
+
+  <section class="secao secao--cinza" aria-labelledby="titulo-sobre">
+    <div class="conteiner duas-colunas">
+      <div class="retrato">
+        <Picture
+          src={retrato}
+          alt="Júnior Sparcks de perfil, com dreads presos, óculos e barba."
+          formats={['avif', 'webp']}
+          fallbackFormat="webp"
+          widths={[360, 560, 760]}
+          sizes="(min-width: 900px) 40vw, 100vw"
+          quality={68}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div class="pilha">
+        <h2 id="titulo-sobre">{ESTUDIO.tatuador}</h2>
+        <p class="introducao">
+          O tatuador à frente da 7Chakras, premiado em blackwork e fineline na Expo Tattoo Milênio em 2026.
+        </p>
+        <p>
+          O atendimento é privado e com hora marcada, em um ambiente limpo, pensado para a sua autoestima e para a
+          melhor estética possível na sua tatuagem.
+        </p>
+        <p><a class="link-acao" href="/sobre">Conhecer o tatuador e o ateliê</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="titulo-passos">
+    <div class="conteiner">
+      <h2 class="secao__titulo" id="titulo-passos">Da ideia à sessão em três passos</h2>
+      <ol class="passos">
+        <li>
+          <h3>Conte sua ideia</h3>
+          <p>Descreva o desenho, o tamanho e o local do corpo. O formulário leva cerca de 2 minutos.</p>
+        </li>
+        <li>
+          <h3>Receba o orçamento</h3>
+          <p>O ateliê responde no seu WhatsApp para alinhar o projeto e o valor.</p>
+        </li>
+        <li>
+          <h3>Marque a sessão</h3>
+          <p>Com tudo combinado, você escolhe o melhor horário e vem ao ateliê.</p>
+        </li>
+      </ol>
+      <p class="fim-de-secao"><a class="botao" href="/contato">Pedir orçamento</a></p>
+    </div>
+  </section>
+
+  <section class="secao secao--cinza" aria-labelledby="titulo-local">
+    <div class="conteiner duas-colunas">
+      <div class="pilha">
+        <h2 id="titulo-local">Onde fica o ateliê</h2>
+        <Endereco />
+        <p><a class="link-acao" href="/como-chegar">Ver mapa e rotas</a></p>
+      </div>
+      <table class="horarios">
+        <caption class="visualmente-oculto">Horário de funcionamento do ateliê</caption>
+        <tbody>
+          {
+            ESTUDIO.horarios.map((h) => (
+              <tr>
+                <th scope="row">{h.dias}</th>
+                <td>{h.horas}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</Base>

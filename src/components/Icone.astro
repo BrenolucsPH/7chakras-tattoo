@@ -1,0 +1,22 @@
+---
+interface Props {
+  nome: 'menu' | 'fechar' | 'anterior' | 'proximo' | 'carregando' | 'pino' | 'mensagem';
+  class?: string;
+}
+
+const { nome, class: classe } = Astro.props;
+
+const caminhos: Record<Props['nome'], string> = {
+  menu: 'M4 7h16M4 12h16M4 17h16',
+  fechar: 'M6 6l12 12M18 6L6 18',
+  anterior: 'M15 5l-7 7 7 7',
+  proximo: 'M9 5l7 7-7 7',
+  carregando: 'M12 3a9 9 0 1 0 9 9',
+  pino: 'M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+  mensagem: 'M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.4A8.5 8.5 0 1 1 21 12z',
+};
+---
+
+<svg class:list={['icone', classe]} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  <path d={caminhos[nome]}></path>
+</svg>

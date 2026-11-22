@@ -1,0 +1,147 @@
+---
+import Icone from '../components/Icone.astro';
+import { ESTUDIO, WHATSAPP_ORCAMENTO } from '../data/estudio';
+import Base from '../layouts/Base.astro';
+import { MOTIVOS, TAMANHOS } from '../../shared/validacao';
+---
+
+<Base
+  titulo="Pedir orçamento de tatuagem | 7Chakras Tattoo"
+  descricao="Peça seu orçamento de tatuagem no ateliê 7Chakras em Igarapé (MG). Leva cerca de 2 minutos e a resposta chega no seu WhatsApp."
+  semBarraAcao
+>
+  <div class="cabeca-pagina">
+    <div class="conteiner">
+      <h1>Pedir orçamento</h1>
+      <p class="introducao" data-introducao>Leva cerca de 2 minutos. A resposta chega no seu WhatsApp.</p>
+    </div>
+  </div>
+
+  <section class="secao" aria-label="Formulário de orçamento">
+    <div class="conteiner duas-colunas">
+      <div>
+        <form class="formulario" action="/api/contato" method="post" novalidate data-formulario>
+          <div class="aviso aviso--info" role="status" data-rascunho hidden>
+            <strong>Recuperamos o que você tinha escrito.</strong>
+            <button class="link-acao" type="button" data-limpar>Limpar formulário</button>
+          </div>
+
+          <div class="progresso">
+            <label for="progresso-form" data-faltam>Faltam 5 itens.</label>
+            <progress id="progresso-form" max="6" value="1"></progress>
+          </div>
+
+          <div class="campo">
+            <label for="nome">Nome</label>
+            <input
+              id="nome"
+              name="nome"
+              type="text"
+              autocomplete="name"
+              autocapitalize="words"
+              maxlength={TAMANHOS.nomeMax + 20}
+              required
+              aria-describedby="erro-nome"
+            />
+            <p class="campo__erro" id="erro-nome"></p>
+          </div>
+
+          <div class="campo">
+            <label for="whatsapp">WhatsApp com DDD</label>
+            <input
+              id="whatsapp"
+              name="whatsapp"
+              type="tel"
+              inputmode="tel"
+              autocomplete="tel-national"
+              placeholder="(31) 99999-1234"
+              maxlength="24"
+              required
+              aria-describedby="erro-whatsapp"
+            />
+            <p class="campo__erro" id="erro-whatsapp"></p>
+          </div>
+
+          <div class="campo">
+            <label for="motivo">Motivo do contato</label>
+            <select id="motivo" name="motivo" required aria-describedby="erro-motivo">
+              {Object.entries(MOTIVOS).map(([valor, rotulo]) => <option value={valor}>{rotulo}</option>)}
+            </select>
+            <p class="campo__erro" id="erro-motivo"></p>
+          </div>
+
+          <div class="campo">
+            <label for="mensagem">Sua ideia</label>
+            <p class="campo__ajuda" id="ajuda-mensagem">Conte o desenho, o tamanho aproximado e o local do corpo.</p>
+            <textarea
+              id="mensagem"
+              name="mensagem"
+              rows="6"
+              maxlength={TAMANHOS.mensagemMax + 50}
+              required
+              aria-describedby="ajuda-mensagem erro-mensagem"></textarea>
+            <p class="campo__contador" data-contador>0 de {TAMANHOS.mensagemMax} caracteres</p>
+            <p class="campo__erro" id="erro-mensagem"></p>
+          </div>
+
+          <div class="isca" aria-hidden="true">
+            <label for="site">Não preencha este campo</label>
+            <input id="site" name="site" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="campo">
+            <label class="marcacao" for="aceite">
+              <input id="aceite" name="aceite" type="checkbox" required aria-describedby="erro-aceite" />
+              <span>Li e aceito a <a href="/privacidade" target="_blank" rel="noopener">Política de Privacidade</a>.</span>
+            </label>
+            <p class="campo__erro" id="erro-aceite"></p>
+          </div>
+
+          <div class="campo">
+            <label class="marcacao" for="maiorIdade">
+              <input id="maiorIdade" name="maiorIdade" type="checkbox" required aria-describedby="erro-maiorIdade" />
+              <span>Tenho 18 anos ou mais.</span>
+            </label>
+            <p class="campo__erro" id="erro-maiorIdade"></p>
+          </div>
+
+          <div class="aviso aviso--erro" role="alert" tabindex="-1" data-aviso-erro hidden>
+            <strong data-aviso-titulo></strong>
+            <p data-aviso-texto></p>
+            <a class="link-acao" href={WHATSAPP_ORCAMENTO} rel="noopener noreferrer">Chamar no WhatsApp</a>
+          </div>
+
+          <div>
+            <button class="botao" type="submit" data-enviar>
+              <span data-enviar-icone hidden><Icone nome="carregando" class="girando" /></span>
+              <span data-enviar-rotulo>Enviar pedido</span>
+            </button>
+          </div>
+        </form>
+
+        <div class="sucesso" data-sucesso hidden>
+          <h2 tabindex="-1">Pedido recebido</h2>
+          <p class="sucesso__protocolo">Protocolo <span data-protocolo></span></p>
+          <p>O ateliê vai responder no seu WhatsApp, em horário de atendimento. Guarde o protocolo se quiser falar sobre este pedido.</p>
+          <p class="fim-de-secao">
+            <a class="botao" data-whatsapp-protocolo data-base={`https://wa.me/${ESTUDIO.whatsapp}`} href={WHATSAPP_ORCAMENTO} rel="noopener noreferrer">
+              Adiantar a conversa no WhatsApp
+            </a>
+          </p>
+          <p><a class="link-acao" href="/trabalhos">Ver mais trabalhos</a></p>
+        </div>
+      </div>
+
+      <aside class="pilha" aria-labelledby="titulo-direto">
+        <h2 class="titulo-menor" id="titulo-direto">Prefere falar direto?</h2>
+        <p class="introducao">Chame no WhatsApp {ESTUDIO.telefone} e mande fotos de referência por lá.</p>
+        <p><a class="botao botao--contorno" href={WHATSAPP_ORCAMENTO} rel="noopener noreferrer"><Icone nome="mensagem" /> Chamar no WhatsApp</a></p>
+        <p>Seus dados servem só para responder este pedido. <a href="/privacidade">Veja como cuidamos deles</a>.</p>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import '../scripts/formulario';
+</script>

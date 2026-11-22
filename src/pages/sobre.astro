@@ -1,0 +1,81 @@
+---
+import { Picture } from 'astro:assets';
+import retrato from '../assets/junior-sparcks.jpg';
+import { ESTUDIO } from '../data/estudio';
+import Base from '../layouts/Base.astro';
+
+const reconhecimentos = [
+  { titulo: 'Troféus em Blackwork e Fineline', detalhe: 'Expo Tattoo Milênio, maio de 2026' },
+  { titulo: 'Primeira convenção presencial', detalhe: 'Sta. Luzia Expo Tattoo, agosto de 2026' },
+  { titulo: 'Prêmio Top Of Mind Brazil', detalhe: 'Informado no perfil oficial do estúdio' },
+  {
+    titulo: `Nota ${ESTUDIO.avaliacao.nota} no Google`,
+    detalhe: `${ESTUDIO.avaliacao.total} avaliações, consultado em ${ESTUDIO.avaliacao.consultadoEm}`,
+  },
+];
+---
+
+<Base
+  titulo="Sobre Júnior Sparcks, tatuador em Igarapé | 7Chakras Tattoo"
+  descricao="Conheça Júnior Sparcks e o ateliê privado 7Chakras em Igarapé (MG), com foco em blackwork e fineline e premiado em 2026."
+>
+  <div class="cabeca-pagina">
+    <div class="conteiner">
+      <h1>{ESTUDIO.tatuador}</h1>
+      <p class="introducao">O tatuador à frente da 7Chakras, em Igarapé (MG).</p>
+    </div>
+  </div>
+
+  <section class="secao" aria-labelledby="titulo-atelie">
+    <div class="conteiner duas-colunas">
+      <div class="retrato">
+        <Picture
+          src={retrato}
+          alt="Júnior Sparcks de perfil, com dreads presos, óculos e barba."
+          formats={['avif', 'webp']}
+          fallbackFormat="webp"
+          widths={[360, 560, 760]}
+          sizes="(min-width: 900px) 40vw, 100vw"
+          quality={70}
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </div>
+      <div class="pilha">
+        <h2 id="titulo-atelie">Um ateliê privado para blackwork e fineline</h2>
+        <p class="introducao">“{ESTUDIO.lema}” é o lema da casa e a forma de encarar cada projeto.</p>
+        <p>
+          A 7Chakras é um estúdio privado com foco em blackwork e fineline. O ambiente é limpo e reservado, e o trabalho
+          é pensado para a autoestima de quem chega e para a melhor estética possível em cada tatuagem.
+        </p>
+        <p>O atendimento acontece com hora marcada, para que cada sessão tenha o tempo e a atenção que o desenho pede.</p>
+        <p><a class="botao" href="/contato">Pedir orçamento</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao secao--cinza" aria-labelledby="titulo-reconhecimento">
+    <div class="conteiner duas-colunas">
+      <h2 id="titulo-reconhecimento">Prêmios e convenções</h2>
+      <ul class="lista-simples">
+        {
+          reconhecimentos.map((item) => (
+            <li>
+              <strong>{item.titulo}</strong>
+              {item.detalhe}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="titulo-tatuadores">
+    <div class="conteiner pilha">
+      <h2 id="titulo-tatuadores">É tatuador ou tatuadora?</h2>
+      <p class="introducao">Para falar de parcerias e troca de experiência, mande uma mensagem direto para o ateliê.</p>
+      <p><a class="link-acao" href="/contato?motivo=parceria">Falar sobre parceria</a></p>
+    </div>
+  </section>
+</Base>

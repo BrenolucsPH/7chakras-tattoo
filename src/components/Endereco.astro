@@ -1,0 +1,16 @@
+---
+import { ESTUDIO } from '../data/estudio';
+
+interface Props {
+  class?: string;
+}
+
+const { class: classe } = Astro.props;
+const { endereco } = ESTUDIO;
+---
+
+<address class={classe}>
+  {endereco.rua}, {endereco.complemento}<br />
+  {endereco.bairro}, {endereco.cidade} ({endereco.uf})<br />
+  CEP {endereco.cep}
+</address>

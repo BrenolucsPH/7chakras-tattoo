@@ -1,0 +1,94 @@
+---
+import '@fontsource/grenze-gotisch/latin-700.css';
+import '@fontsource/hanken-grotesk/latin-400.css';
+import '@fontsource/hanken-grotesk/latin-600.css';
+import '../styles/global.css';
+import fonteTitulo from '@fontsource/grenze-gotisch/files/grenze-gotisch-latin-700-normal.woff2?url';
+import BarraAcao from '../components/BarraAcao.astro';
+import Cabecalho from '../components/Cabecalho.astro';
+import Consentimento from '../components/Consentimento.astro';
+import Rodape from '../components/Rodape.astro';
+import { ESTUDIO } from '../data/estudio';
+
+interface Props {
+  titulo: string;
+  descricao: string;
+  semIndice?: boolean;
+  semBarraAcao?: boolean;
+}
+
+const { titulo, descricao, semIndice = false, semBarraAcao = false } = Astro.props;
+const caminho = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+const canonica = new URL(caminho, Astro.site).href.replace(/\/$/, caminho === '/' ? '/' : '');
+const imagemSocial = new URL('/og.jpg', Astro.site).href;
+
+const dadosEstruturados = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'TattooParlor',
+  name: ESTUDIO.nome,
+  legalName: ESTUDIO.razaoSocial,
+  url: new URL('/', Astro.site).href,
+  image: imagemSocial,
+  telephone: '+55-31-99880-7642',
+  sameAs: [ESTUDIO.instagram],
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: `${ESTUDIO.endereco.rua}, ${ESTUDIO.endereco.complemento}`,
+    addressLocality: ESTUDIO.endereco.cidade,
+    addressRegion: ESTUDIO.endereco.uf,
+    postalCode: ESTUDIO.endereco.cep,
+    addressCountry: 'BR',
+  },
+  geo: { '@type': 'GeoCoordinates', ...ESTUDIO.geo },
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      opens: '09:00',
+      closes: '17:00',
+    },
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Saturday', opens: '09:00', closes: '13:00' },
+  ],
+}).replace(/</g, '\\u003c');
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    {semIndice ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonica} />}
+    <meta name="theme-color" content="#ffb401" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href={fonteTitulo} as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={ESTUDIO.nome} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:image" content={imagemSocial} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Lema Torne-te quem tu és ao lado de um braço fechado em blackwork" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={dadosEstruturados} />
+    <noscript><link rel="stylesheet" href="/sem-js.css" /></noscript>
+  </head>
+  <body class:list={{ 'com-barra': !semBarraAcao }}>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <Cabecalho />
+    <main id="conteudo" tabindex="-1">
+      <slot />
+    </main>
+    <Rodape />
+    {!semBarraAcao && <BarraAcao />}
+    <Consentimento />
+    <script>
+      import '../scripts/site';
+    </script>
+  </body>
+</html>

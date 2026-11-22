@@ -1,0 +1,42 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import { ESTUDIO } from '../data/estudio';
+import Icone from './Icone.astro';
+
+const caminho = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+const itens = [
+  { href: '/trabalhos', rotulo: 'Trabalhos' },
+  { href: '/sobre', rotulo: 'Sobre' },
+  { href: '/como-chegar', rotulo: 'Como chegar' },
+];
+---
+
+<header class="topo">
+  <div class="conteiner topo__barra">
+    <a class="marca" href="/" aria-label={`${ESTUDIO.nome}, página inicial`}>
+      <Image src={logo} alt="" width={48} height={48} densities={[1, 2]} format="webp" loading="eager" />
+      <span>{ESTUDIO.nome}</span>
+    </a>
+    <button class="menu-botao" type="button" aria-expanded="false" aria-controls="navegacao" data-menu-botao>
+      <Icone nome="menu" />
+      <span data-menu-rotulo>Menu</span>
+    </button>
+    <nav class="navegacao" id="navegacao" aria-label="Principal">
+      <ul class="navegacao__lista">
+        {
+          itens.map((item) => (
+            <li>
+              <a class="navegacao__link" href={item.href} aria-current={caminho === item.href ? 'page' : undefined}>
+                {item.rotulo}
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a class="botao" href="/contato" aria-current={caminho === '/contato' ? 'page' : undefined}>Pedir orçamento</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>

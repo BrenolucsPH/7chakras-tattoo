@@ -1,0 +1,116 @@
+---
+import { enderecoCompleto, ESTUDIO, WHATSAPP_PRIVACIDADE } from '../data/estudio';
+import Base from '../layouts/Base.astro';
+import { VERSAO_POLITICA } from '../../shared/validacao';
+---
+
+<Base
+  titulo="Política de Privacidade | 7Chakras Tattoo"
+  descricao="Quais dados o site da 7Chakras Tattoo coleta, para quê, por quanto tempo e como exercer seus direitos pela LGPD."
+>
+  <div class="cabeca-pagina">
+    <div class="conteiner">
+      <h1>Política de Privacidade</h1>
+      <p class="introducao">Versão {VERSAO_POLITICA}, em vigor desde 22/11/2026.</p>
+    </div>
+  </div>
+
+  <div class="secao">
+    <article class="conteiner texto-legal">
+      <h2>Quem cuida dos seus dados</h2>
+      <p>
+        O responsável (controlador) é a {ESTUDIO.razaoSocial}, CNPJ {ESTUDIO.cnpj}, com sede em {enderecoCompleto}.
+      </p>
+
+      <h2>Canal de privacidade</h2>
+      <p>
+        Para qualquer assunto sobre seus dados, fale com a administração do estúdio pelo
+        <a href={WHATSAPP_PRIVACIDADE} rel="noopener noreferrer">WhatsApp {ESTUDIO.telefone}</a>. Esse é o canal de
+        atendimento ao titular de dados.
+      </p>
+
+      <h2>O que coletamos e para quê</h2>
+      <div class="tabela-rolagem" tabindex="0" role="region" aria-label="Dados coletados, finalidade e base legal">
+        <table>
+          <thead>
+            <tr><th scope="col">Dado</th><th scope="col">Finalidade</th><th scope="col">Base legal (LGPD)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Nome</td><td>Saber com quem vamos falar</td><td>Procedimentos preliminares a contrato, a seu pedido (art. 7º, V)</td></tr>
+            <tr><td>WhatsApp</td><td>Responder seu pedido</td><td>Art. 7º, V</td></tr>
+            <tr><td>Motivo e mensagem</td><td>Entender a ideia e fazer o orçamento</td><td>Art. 7º, V</td></tr>
+            <tr><td>Aceite (data, hora, versão e protocolo)</td><td>Comprovar que você viu esta política</td><td>Legítimo interesse (art. 7º, IX)</td></tr>
+            <tr><td>Declaração de 18 anos</td><td>Não receber dados de crianças e adolescentes</td><td>Legítimo interesse (art. 7º, IX)</td></tr>
+            <tr><td>Código derivado do IP (não guardamos o IP)</td><td>Bloquear abuso e robôs</td><td>Legítimo interesse (art. 7º, IX)</td></tr>
+            <tr><td>Medição de velocidade (sem identificar você)</td><td>Saber se as páginas abrem rápido</td><td>Consentimento (art. 7º, I)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Não pedimos CPF, endereço, e-mail, dados de saúde nem dados de pagamento neste site.</p>
+
+      <h2>Com quem compartilhamos</h2>
+      <ul>
+        <li>Cloudflare: hospedagem, banco de dados e proteção do site.</li>
+        <li>Resend: envio do seu pedido ao e-mail do estúdio.</li>
+        <li>Provedor de e-mail do estúdio: onde o pedido fica até o atendimento.</li>
+        <li>Google: somente se você escolher abrir o mapa interativo.</li>
+        <li>WhatsApp (Meta): somente se você decidir conversar por lá.</li>
+      </ul>
+      <p>Não vendemos dados e não usamos seus dados para publicidade.</p>
+
+      <h2>Transferência para fora do Brasil</h2>
+      <p>
+        Cloudflare, Resend e Google podem tratar dados em servidores fora do Brasil, inclusive nos Estados Unidos. Essas
+        transferências ocorrem para executar o serviço que você pediu, com as garantias contratuais desses fornecedores.
+      </p>
+
+      <h2>Por quanto tempo guardamos</h2>
+      <div class="tabela-rolagem" tabindex="0" role="region" aria-label="Prazos de guarda dos dados">
+        <table>
+          <thead><tr><th scope="col">Dado</th><th scope="col">Prazo</th></tr></thead>
+          <tbody>
+            <tr><td>Nome, WhatsApp e mensagem no banco do site</td><td>Apagados assim que o e-mail é entregue, ou em até 30 dias se a entrega falhar</td></tr>
+            <tr><td>Pedido no e-mail do estúdio</td><td>Até 12 meses, se não virar atendimento</td></tr>
+            <tr><td>Registro de aceite (sem nome e sem telefone)</td><td>5 anos</td></tr>
+            <tr><td>Código derivado do IP</td><td>48 horas sem novas tentativas</td></tr>
+            <tr><td>Medição de velocidade agregada</td><td>400 dias</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Seus direitos</h2>
+      <p>Pela LGPD, você pode, a qualquer momento e sem custo:</p>
+      <ul>
+        <li>confirmar se tratamos seus dados e receber uma cópia;</li>
+        <li>corrigir dados incompletos ou errados;</li>
+        <li>pedir a exclusão, o bloqueio ou a anonimização;</li>
+        <li>pedir a portabilidade;</li>
+        <li>saber com quem compartilhamos;</li>
+        <li>revogar o consentimento e se opor a um tratamento;</li>
+        <li>reclamar à Autoridade Nacional de Proteção de Dados (ANPD).</li>
+      </ul>
+      <p>
+        Peça pelo <a href={WHATSAPP_PRIVACIDADE} rel="noopener noreferrer">canal de privacidade</a>, informando o protocolo
+        se tiver. Respondemos em até 15 dias.
+      </p>
+
+      <h2>Crianças e adolescentes</h2>
+      <p>O formulário é só para maiores de 18 anos. Não coletamos dados de menores de idade de forma intencional.</p>
+
+      <h2>Cookies</h2>
+      <p>
+        Veja a <a href="/cookies">Política de Cookies</a>. Você pode mudar sua escolha quando quiser em
+        <button class="link-acao" type="button" data-abrir-cookies>Preferências de cookies</button>.
+      </p>
+
+      <h2>Segurança e incidentes</h2>
+      <p>
+        Usamos conexão criptografada, acesso restrito ao banco e apagamos dados assim que deixam de ser necessários. Em
+        caso de incidente relevante, avisaremos a ANPD e as pessoas afetadas em até 3 dias úteis.
+      </p>
+
+      <h2>Mudanças nesta política</h2>
+      <p>Quando houver mudança, a versão e a data no topo desta página serão atualizadas.</p>
+    </article>
+  </div>
+</Base>

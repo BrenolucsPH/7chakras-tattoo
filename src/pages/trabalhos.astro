@@ -1,0 +1,88 @@
+---
+import CartaoTrabalho from '../components/CartaoTrabalho.astro';
+import Icone from '../components/Icone.astro';
+import { ESTUDIO } from '../data/estudio';
+import { REGIOES, TRABALHOS, type Regiao } from '../data/trabalhos';
+import Base from '../layouts/Base.astro';
+
+const regioes = (Object.keys(REGIOES) as Regiao[]).filter((r) => TRABALHOS.some((t) => t.regiao === r));
+---
+
+<Base
+  titulo="Trabalhos de blackwork e fineline | 7Chakras Tattoo"
+  descricao="Portfólio de Júnior Sparcks: braços, pernas e tronco em blackwork, feitos no ateliê 7Chakras em Igarapé (MG)."
+>
+  <div class="cabeca-pagina">
+    <div class="conteiner">
+      <h1>Trabalhos</h1>
+      <p class="introducao">Tatuagens feitas por {ESTUDIO.tatuador}. Filtre pela região do corpo.</p>
+    </div>
+  </div>
+
+  <section class="secao" aria-label="Galeria de trabalhos">
+    <div class="conteiner">
+      {
+        TRABALHOS.length === 0 ? (
+          <div class="pilha">
+            <p class="introducao">Os trabalhos estão sendo atualizados.</p>
+            <p>
+              <a class="botao" href={ESTUDIO.instagram} rel="noopener noreferrer">
+                Ver no Instagram
+              </a>
+            </p>
+          </div>
+        ) : (
+          <>
+            <div class="filtro" role="group" aria-label="Filtrar por região do corpo">
+              <button class="filtro__botao" type="button" data-filtro="todos" aria-pressed="true">
+                Todos
+              </button>
+              {regioes.map((regiao) => (
+                <button class="filtro__botao" type="button" data-filtro={regiao} aria-pressed="false">
+                  {REGIOES[regiao]}
+                </button>
+              ))}
+            </div>
+            <p class="filtro__total" role="status" data-filtro-total>
+              Mostrando {TRABALHOS.length} trabalhos
+            </p>
+            <ul class="grade-trabalhos" data-galeria>
+              {TRABALHOS.map((trabalho, i) => (
+                <CartaoTrabalho trabalho={trabalho} destaque={i === 0} ampliavel />
+              ))}
+            </ul>
+          </>
+        )
+      }
+
+      <div class="fim-de-secao acoes">
+        <a class="botao" href="/contato">Pedir orçamento</a>
+        <a class="link-acao" href={ESTUDIO.instagram} rel="noopener noreferrer">Ver fineline e mais no Instagram</a>
+      </div>
+    </div>
+  </section>
+
+  <dialog class="galeria-ampliada fundo-preto" aria-label="Trabalho ampliado" data-ampliada>
+    <div class="galeria-ampliada__topo">
+      <span data-ampliada-posicao></span>
+      <button class="galeria-ampliada__botao" type="button" data-ampliada-fechar>
+        <Icone nome="fechar" />
+        Fechar
+      </button>
+    </div>
+    <div class="galeria-ampliada__palco" data-ampliada-palco></div>
+    <div class="galeria-ampliada__rodape">
+      <button class="galeria-ampliada__botao" type="button" aria-label="Trabalho anterior" data-ampliada-anterior>
+        <Icone nome="anterior" />
+      </button>
+      <p data-ampliada-titulo aria-live="polite"></p>
+      <button class="galeria-ampliada__botao" type="button" aria-label="Próximo trabalho" data-ampliada-proximo>
+        <Icone nome="proximo" />
+      </button>
+    </div>
+  </dialog>
+</Base>
+
+<script>
+  import '../scripts/galeria';
+</script>

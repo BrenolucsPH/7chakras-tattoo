@@ -1,0 +1,31 @@
+---
+import { ESTUDIO, WHATSAPP_ORCAMENTO } from '../data/estudio';
+import Endereco from './Endereco.astro';
+---
+
+<footer class="rodape fundo-preto">
+  <div class="conteiner">
+    <div class="rodape__grade">
+      <div>
+        <p class="rodape__nome">{ESTUDIO.nome}</p>
+        <Endereco />
+      </div>
+      <div>
+        <p class="rodape__titulo">Fale com o ateliê</p>
+        <ul>
+          <li><a href={WHATSAPP_ORCAMENTO} rel="noopener noreferrer">WhatsApp {ESTUDIO.telefone}</a></li>
+          <li><a href={ESTUDIO.instagram} rel="noopener noreferrer">Instagram {ESTUDIO.instagramNome}</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="rodape__titulo">Seus dados</p>
+        <ul>
+          <li><a href="/privacidade">Política de Privacidade</a></li>
+          <li><a href="/termos">Termos de Uso</a></li>
+          <li><button class="rodape__link" type="button" data-abrir-cookies>Preferências de cookies</button></li>
+        </ul>
+      </div>
+    </div>
+    <p class="rodape__legal">{ESTUDIO.razaoSocial}, CNPJ {ESTUDIO.cnpj}</p>
+  </div>
+</footer>

@@ -1,0 +1,28 @@
+<section class="cookies" id="cookies" aria-labelledby="cookies-titulo" tabindex="-1" hidden>
+  <div class="cookies__corpo">
+    <p class="cookies__titulo" id="cookies-titulo">Você escolhe o que carrega neste site</p>
+    <p>
+      O site não usa publicidade. A medição de velocidade e o mapa do Google só funcionam se você aceitar.
+      <a href="/cookies">Saiba mais</a>.
+    </p>
+    <div class="cookies__categorias" id="cookies-categorias" hidden>
+      <label class="marcacao">
+        <input type="checkbox" checked disabled />
+        <span>Necessários: guardam sua escolha e o rascunho do formulário. Sempre ativos.</span>
+      </label>
+      <label class="marcacao">
+        <input type="checkbox" id="cookies-medicao" />
+        <span>Medição de velocidade: conta, sem identificar você, se as páginas abriram rápido.</span>
+      </label>
+      <label class="marcacao">
+        <input type="checkbox" id="cookies-mapa" />
+        <span>Mapa do Google: mostra o mapa interativo. O Google pode gravar cookies.</span>
+      </label>
+    </div>
+    <div class="cookies__acoes">
+      <button class="botao" type="button" data-cookies-recusar>Recusar</button>
+      <button class="botao" type="button" data-cookies-aceitar>Aceitar</button>
+      <button class="botao botao--contorno" type="button" data-cookies-escolher>Escolher categorias</button>
+    </div>
+  </div>
+</section>

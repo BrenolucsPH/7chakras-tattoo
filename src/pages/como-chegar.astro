@@ -1,0 +1,55 @@
+---
+import Icone from '../components/Icone.astro';
+import Endereco from '../components/Endereco.astro';
+import { ESTUDIO } from '../data/estudio';
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  titulo="Como chegar ao ateliê em Igarapé | 7Chakras Tattoo"
+  descricao="Endereço, horários e rotas do ateliê 7Chakras Tattoo: Rua João Rosa, 307, Sala 103, Centro, Igarapé (MG)."
+>
+  <div class="cabeca-pagina">
+    <div class="conteiner">
+      <h1>Como chegar</h1>
+      <p class="introducao">O ateliê fica no Centro de Igarapé (MG). O atendimento é com hora marcada.</p>
+    </div>
+  </div>
+
+  <section class="secao" aria-label="Endereço, horários e mapa">
+    <div class="conteiner duas-colunas">
+      <div class="pilha">
+        <h2 class="titulo-menor">Endereço</h2>
+        <Endereco class="introducao" />
+        <p><a class="botao" href={ESTUDIO.rotas} rel="noopener noreferrer">Traçar rota no Google Maps</a></p>
+        <h3>Horários</h3>
+        <table class="horarios">
+          <caption class="visualmente-oculto">Horário de funcionamento do ateliê</caption>
+          <tbody>
+            {
+              ESTUDIO.horarios.map((h) => (
+                <tr>
+                  <th scope="row">{h.dias}</th>
+                  <td>{h.horas}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mapa" data-mapa={ESTUDIO.mapaIncorporado}>
+        <div class="pilha" data-mapa-fachada>
+          <Icone nome="pino" />
+          <p class="mapa__estado" role="status" data-mapa-estado>O mapa interativo é carregado pelo Google.</p>
+          <p>Ao abrir, o Google pode gravar cookies no seu navegador. Sem isso, você ainda pode usar o botão de rota.</p>
+          <p><button class="botao botao--contorno" type="button" data-mapa-carregar>Mostrar mapa</button></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import '../scripts/mapa';
+</script>

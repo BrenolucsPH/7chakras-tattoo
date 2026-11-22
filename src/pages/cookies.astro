@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  titulo="Política de Cookies | 7Chakras Tattoo"
+  descricao="O que o site da 7Chakras Tattoo guarda no seu navegador e como mudar suas preferências de cookies."
+>
+  <div class="cabeca-pagina">
+    <div class="conteiner">
+      <h1>Política de Cookies</h1>
+      <p class="introducao">Versão 1.0, em vigor desde 22/11/2026.</p>
+    </div>
+  </div>
+
+  <div class="secao">
+    <article class="conteiner texto-legal">
+      <h2>Resumo</h2>
+      <p>
+        O site não usa publicidade nem rastreadores de terceiros. Sem o seu aceite, nada além do estritamente necessário
+        é guardado no seu navegador.
+      </p>
+
+      <h2>Categorias</h2>
+      <div class="tabela-rolagem" tabindex="0" role="region" aria-label="Categorias de armazenamento">
+        <table>
+          <thead>
+            <tr><th scope="col">Categoria</th><th scope="col">O que faz</th><th scope="col">Duração</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Necessários</td><td>Guardam sua escolha de cookies (7c-consentimento) e o rascunho do formulário (7c-rascunho)</td><td>Escolha: até você limpar o navegador. Rascunho: até fechar a aba</td></tr>
+            <tr><td>Medição de velocidade</td><td>Envia ao próprio site a nota de velocidade da página, sem identificar você e sem cookie</td><td>Contagem agregada por 400 dias</td></tr>
+            <tr><td>Mapa do Google</td><td>Carrega o mapa interativo. O Google pode gravar cookies próprios</td><td>Definida pelo Google</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Mudar sua escolha</h2>
+      <p><button class="botao" type="button" data-abrir-cookies>Abrir preferências de cookies</button></p>
+    </article>
+  </div>
+</Base>

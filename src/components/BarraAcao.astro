@@ -1,0 +1,7 @@
+---
+const naInicial = Astro.url.pathname === '/' || Astro.url.pathname === '/index.html';
+---
+
+<div class:list={['barra-acao', { 'barra-acao--oculta': naInicial }]}>
+  <a class="botao" href="/contato">Pedir orçamento</a>
+</div>

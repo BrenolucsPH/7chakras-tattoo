@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  titulo="Página não encontrada | 7Chakras Tattoo"
+  descricao="O endereço acessado não existe no site da 7Chakras Tattoo."
+  semIndice
+  semBarraAcao
+>
+  <div class="erro-pagina">
+    <div class="conteiner pilha">
+      <h1>404</h1>
+      <p class="introducao">Esta página não existe. Confira o endereço ou siga por aqui:</p>
+      <div class="acoes">
+        <a class="botao" href="/trabalhos">Ver trabalhos</a>
+        <a class="link-acao" href="/contato">Pedir orçamento</a>
+        <a class="link-acao" href="/">Voltar ao início</a>
+      </div>
+    </div>
+  </div>
+</Base>
