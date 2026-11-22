@@ -1,0 +1,88 @@
+import type { Env } from './ambiente';
+import { nomeDoErro, registrar } from './log';
+import { buscarPendentes, entregarPedido } from './pedidos';
+
+const HORA_MS = 60 * 60 * 1000;
+const DIA_MS = 24 * HORA_MS;
+
+export const PRAZOS = {
+  pedidoNaoEntregueDias: 30,
+  limitesHoras: 48,
+  vitaisDias: 400,
+} as const;
+
+export interface ResumoRotina {
+  reenviados: number;
+  anonimizados: number;
+  aceitesExcluidos: number;
+  limitesExcluidos: number;
+  vitaisExcluidos: number;
+  atrasados: number;
+}
+
+/** Aplica os prazos de guarda da Política de Privacidade. */
+export async function aplicarRetencao(env: Env, agora = new Date()): Promise<Omit<ResumoRotina, 'reenviados' | 'atrasados'>> {
+  const limitePedido = new Date(agora.getTime() - PRAZOS.pedidoNaoEntregueDias * DIA_MS).toISOString();
+  const limiteLimites = Math.floor((agora.getTime() - PRAZOS.limitesHoras * HORA_MS) / 1000);
+  const limiteVitais = new Date(agora.getTime() - PRAZOS.vitaisDias * DIA_MS).toISOString().slice(0, 10);
+
+  const [anonimizados, aceites, limites, vitais] = await env.DB.batch([
+    env.DB.prepare(
+      `UPDATE pedidos SET status = 'expirado', nome = NULL, whatsapp = NULL, mensagem = NULL
+       WHERE status = 'pendente' AND criado_em < ?1`,
+    ).bind(limitePedido),
+    env.DB.prepare('DELETE FROM pedidos WHERE expira_em <= ?1').bind(agora.toISOString()),
+    env.DB.prepare('DELETE FROM limites WHERE atualizado_em < ?1').bind(limiteLimites),
+    env.DB.prepare('DELETE FROM vitais WHERE dia < ?1').bind(limiteVitais),
+  ]);
+
+  return {
+    anonimizados: anonimizados?.meta.changes ?? 0,
+    aceitesExcluidos: aceites?.meta.changes ?? 0,
+    limitesExcluidos: limites?.meta.changes ?? 0,
+    vitaisExcluidos: vitais?.meta.changes ?? 0,
+  };
+}
+
+async function alertar(env: Env, atrasados: number): Promise<void> {
+  registrar('erro', 'alerta.entrega_atrasada', { quantidade: atrasados });
+  if (!env.ALERTA_WEBHOOK_URL) return;
+  try {
+    await fetch(env.ALERTA_WEBHOOK_URL, {
+      method: 'POST',
+      signal: AbortSignal.timeout(5000),
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        content: `7Chakras (${env.AMBIENTE}): ${atrasados} pedido(s) sem entrega há mais de 1 hora.`,
+      }),
+    });
+  } catch (erro) {
+    registrar('aviso', 'alerta.falhou', { erro: nomeDoErro(erro) });
+  }
+}
+
+/** Rotina agendada: reenvia pendentes, aplica retenção e avisa se a entrega estiver parada. */
+export async function executarRotina(env: Env, agora = new Date()): Promise<ResumoRotina> {
+  const pendentes = await buscarPendentes(env);
+  let reenviados = 0;
+  for (const pedido of pendentes) {
+    if (await entregarPedido(env, pedido)) reenviados += 1;
+  }
+
+  const retencao = await aplicarRetencao(env, agora);
+
+  const umaHoraAtras = new Date(agora.getTime() - HORA_MS).toISOString();
+  const atraso = await env.DB.prepare(
+    `SELECT COUNT(*) AS total FROM pedidos WHERE status = 'pendente' AND criado_em < ?1`,
+  )
+    .bind(umaHoraAtras)
+    .first<{ total: number }>();
+  const atrasados = atraso?.total ?? 0;
+
+  // A rotina roda a cada 15 minutos, mas o alerta sai no máximo uma vez por hora.
+  if (atrasados > 0 && agora.getUTCMinutes() < 15) await alertar(env, atrasados);
+
+  const resumo = { reenviados, atrasados, ...retencao };
+  registrar('info', 'rotina.concluida', { quantidade: reenviados });
+  return resumo;
+}
