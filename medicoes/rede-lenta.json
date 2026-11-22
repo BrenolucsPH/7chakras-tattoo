@@ -1,0 +1,48 @@
+{
+  "ferramenta": "Playwright com Chromium, Pixel 7 emulado em 360px, CPU 4x mais lenta",
+  "endereco": "servidor local (workerd)",
+  "resultados": [
+    {
+      "perfil": "4G lento",
+      "rota": "/",
+      "lcpSegundos": 0.91,
+      "cls": 0,
+      "inpMs": 32
+    },
+    {
+      "perfil": "4G lento",
+      "rota": "/trabalhos",
+      "lcpSegundos": 0.99,
+      "cls": 0,
+      "inpMs": 32
+    },
+    {
+      "perfil": "4G lento",
+      "rota": "/contato",
+      "lcpSegundos": 0.73,
+      "cls": 0,
+      "inpMs": 32
+    },
+    {
+      "perfil": "3G",
+      "rota": "/",
+      "lcpSegundos": 2,
+      "cls": 0,
+      "inpMs": 32
+    },
+    {
+      "perfil": "3G",
+      "rota": "/trabalhos",
+      "lcpSegundos": 2.51,
+      "cls": 0,
+      "inpMs": 32
+    },
+    {
+      "perfil": "3G",
+      "rota": "/contato",
+      "lcpSegundos": 1.21,
+      "cls": 0,
+      "inpMs": 32
+    }
+  ]
+}
