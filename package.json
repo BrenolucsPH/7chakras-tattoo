@@ -26,7 +26,10 @@
     "segredos": "secretlint \"**/*\" --secretlintignore .secretlintignore",
     "verificar": "npm run lint && npm run tipos && npm run test",
     "pretest": "astro build",
-    "og": "node scripts/gerar-og.mjs"
+    "og": "node scripts/gerar-og.mjs",
+    "vitais": "wrangler d1 execute DB --remote --env producao --command \"SELECT rota, metrica, SUM(bom) AS bom, SUM(medio) AS medio, SUM(ruim) AS ruim FROM vitais WHERE dia >= date('now', '-28 days') GROUP BY rota, metrica ORDER BY rota, metrica\"",
+    "medir:lighthouse": "node scripts/medir-lighthouse.mjs medicao",
+    "medir:rede-lenta": "node scripts/medir-rede-lenta.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",

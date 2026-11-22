@@ -9,7 +9,16 @@ export default [
   ...astro.configs.recommended,
   {
     files: ['scripts/**/*.mjs', '*.config.*'],
-    languageOptions: { globals: { process: 'readonly', console: 'readonly', URL: 'readonly' } },
+    languageOptions: { globals: {
+        process: 'readonly',
+        console: 'readonly',
+        URL: 'readonly',
+        window: 'readonly',
+        document: 'readonly',
+        localStorage: 'readonly',
+        PerformanceObserver: 'readonly',
+      },
+    },
   },
   {
     rules: {
