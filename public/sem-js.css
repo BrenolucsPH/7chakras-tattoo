@@ -1,1 +1,1 @@
-.navegacao{display:block}.menu-botao{display:none}
+.navegacao{display:block}.menu-botao,.filtro,.filtro__total,[data-formulario],[data-mapa-carregar],[data-abrir-cookies]{display:none}
