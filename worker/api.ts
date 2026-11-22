@@ -135,7 +135,8 @@ async function tratarVitais(request: Request, env: Env): Promise<Response> {
   if (!limite.permitido) return new Response(null, { status: 429 });
 
   const corpo = analisarJson(texto);
-  const coluna = NOTAS[String(corpo?.nota) as keyof typeof NOTAS];
+  const nota = String(corpo?.nota);
+  const coluna = Object.hasOwn(NOTAS, nota) ? NOTAS[nota as keyof typeof NOTAS] : null;
   const rota = String(corpo?.rota);
   const metrica = String(corpo?.metrica);
   if (!coluna || !ROTAS_MEDIDAS.has(rota) || !METRICAS.has(metrica)) {

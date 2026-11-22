@@ -333,6 +333,14 @@ describe('testes de ataque', () => {
   });
 });
 
+describe('POST /api/vitais com propriedades herdadas', () => {
+  it.each(['constructor', '__proto__', 'toString', 'hasOwnProperty'])('recusa nota %s', async (nota) => {
+    const resposta = await chamar(post('/api/vitais', { rota: '/', metrica: 'LCP', nota }));
+    expect(resposta.status).toBe(422);
+    expect(await contar('vitais')).toBe(0);
+  });
+});
+
 describe('POST /api/vitais', () => {
   it('soma contagens por dia, rota e métrica', async () => {
     const corpo = { rota: '/trabalhos', metrica: 'LCP', nota: 'good' };
@@ -417,6 +425,29 @@ describe('cabeçalhos e rede', () => {
     expect(csp).toContain("script-src 'self'");
     expect(csp).not.toContain('unsafe-inline');
     expect(csp).not.toContain('unsafe-eval');
+  });
+
+  it('só produção pode ser indexada por buscadores', async () => {
+    const homologacao: Env = { ...producao, AMBIENTE: 'homologacao' };
+    const teste = await chamar(new Request('https://exemplo.test/'), homologacao);
+    expect(teste.headers.get('X-Robots-Tag')).toContain('noindex');
+    const real = await chamar(new Request('https://exemplo.test/'), producao);
+    expect(real.headers.get('X-Robots-Tag')).toBeNull();
+  });
+
+  it('avisa quando muitas origens estão bloqueadas ao mesmo tempo', async () => {
+    const erros = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    const agora = new Date('2026-12-31T12:05:00.000Z');
+    const segundos = Math.floor(agora.getTime() / 1000);
+    await env.DB.batch(
+      Array.from({ length: 10 }, (_, i) =>
+        env.DB.prepare(
+          'INSERT INTO limites (chave, janela_inicio, contagem, infracoes, bloqueado_ate, atualizado_em) VALUES (?1, ?2, 0, 1, ?3, ?2)',
+        ).bind(`origem-${i}`, segundos, segundos + 900),
+      ),
+    );
+    await executarRotina(env, agora);
+    expect(erros.mock.calls.flat().join(' ')).toContain('alerta.pico_de_bloqueios');
   });
 
   it('página inexistente responde 404 de verdade com a página útil', async () => {
