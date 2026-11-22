@@ -30,9 +30,12 @@ export default {
       const resposta = url.pathname.startsWith('/api/')
         ? await tratarApi(request, env, ctx, url.pathname)
         : await servirArquivo(request, env, url);
-      return comCabecalhos(resposta, url);
+      const final = comCabecalhos(resposta, url);
+      // Homologação nunca aparece em buscadores.
+      if (env.AMBIENTE === 'homologacao') final.headers.set('X-Robots-Tag', 'noindex, nofollow');
+      return final;
     } catch (erro) {
-      registrar('erro', 'site.erro', { rota: url.pathname, erro: nomeDoErro(erro) });
+      registrar('erro', 'site.erro', { erro: nomeDoErro(erro) });
       return comCabecalhos(
         new Response('Não foi possível carregar a página agora.', {
           status: 500,

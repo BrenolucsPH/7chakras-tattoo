@@ -44,8 +44,10 @@ export async function aplicarRetencao(env: Env, agora = new Date()): Promise<Omi
   };
 }
 
-async function alertar(env: Env, atrasados: number): Promise<void> {
-  registrar('erro', 'alerta.entrega_atrasada', { quantidade: atrasados });
+const LIMITE_BLOQUEIOS_ATIVOS = 10;
+
+async function alertar(env: Env, evento: string, quantidade: number, texto: string): Promise<void> {
+  registrar('erro', evento, { quantidade });
   if (!env.ALERTA_WEBHOOK_URL) return;
   try {
     await fetch(env.ALERTA_WEBHOOK_URL, {
@@ -53,7 +55,7 @@ async function alertar(env: Env, atrasados: number): Promise<void> {
       signal: AbortSignal.timeout(5000),
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        content: `7Chakras (${env.AMBIENTE}): ${atrasados} pedido(s) sem entrega há mais de 1 hora.`,
+        content: `7Chakras (${env.AMBIENTE}): ${texto}`,
       }),
     });
   } catch (erro) {
@@ -80,7 +82,18 @@ export async function executarRotina(env: Env, agora = new Date()): Promise<Resu
   const atrasados = atraso?.total ?? 0;
 
   // A rotina roda a cada 15 minutos, mas o alerta sai no máximo uma vez por hora.
-  if (atrasados > 0 && agora.getUTCMinutes() < 15) await alertar(env, atrasados);
+  if (agora.getUTCMinutes() < 15) {
+    if (atrasados > 0) {
+      await alertar(env, 'alerta.entrega_atrasada', atrasados, `${atrasados} pedido(s) sem entrega há mais de 1 hora.`);
+    }
+    const bloqueios = await env.DB.prepare('SELECT COUNT(*) AS total FROM limites WHERE bloqueado_ate > ?1')
+      .bind(Math.floor(agora.getTime() / 1000))
+      .first<{ total: number }>();
+    const ativos = bloqueios?.total ?? 0;
+    if (ativos >= LIMITE_BLOQUEIOS_ATIVOS) {
+      await alertar(env, 'alerta.pico_de_bloqueios', ativos, `${ativos} origens bloqueadas por excesso de tentativas.`);
+    }
+  }
 
   const resumo = { reenviados, atrasados, ...retencao };
   registrar('info', 'rotina.concluida', { quantidade: reenviados });

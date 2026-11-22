@@ -26,7 +26,7 @@ export function cabecalhosDeSeguranca(https: boolean): Record<string, string> {
     'Cross-Origin-Opener-Policy': 'same-origin',
     'Cross-Origin-Resource-Policy': 'same-origin',
   };
-  if (https) cabecalhos['Strict-Transport-Security'] = 'max-age=31536000; includeSubDomains';
+  if (https) cabecalhos['Strict-Transport-Security'] = 'max-age=31536000';
   return cabecalhos;
 }
 
@@ -45,6 +45,8 @@ export function comCabecalhos(resposta: Response, url: URL): Response {
   if (resposta.status !== 304) {
     cabecalhos.set('Cache-Control', politicaDeCache(url.pathname, resposta.status));
   }
+  // A imagem de compartilhamento precisa abrir nas prévias de outros sites.
+  if (url.pathname === '/og.jpg') cabecalhos.set('Cross-Origin-Resource-Policy', 'cross-origin');
   cabecalhos.delete('Access-Control-Allow-Origin');
   cabecalhos.delete('Server');
   return new Response(resposta.body, {

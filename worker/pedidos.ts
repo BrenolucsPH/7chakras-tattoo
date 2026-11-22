@@ -73,7 +73,7 @@ export async function buscarPendentes(env: Env, limite = 20): Promise<PedidoPara
     `SELECT protocolo, nome, whatsapp, motivo, mensagem, aceite_em, versao_politica
      FROM pedidos
      WHERE status = 'pendente'
-     ORDER BY criado_em
+     ORDER BY tentativas, criado_em
      LIMIT ?1`,
   )
     .bind(Math.min(limite, 50))
