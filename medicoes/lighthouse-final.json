@@ -1,0 +1,82 @@
+{
+  "ferramenta": "Lighthouse 13.6.0",
+  "perfil": "mobile, 4G lento simulado, CPU 4x",
+  "endereco": "servidor local (workerd)",
+  "resultados": [
+    {
+      "rota": "/",
+      "performance": 100,
+      "acessibilidade": 100,
+      "boasPraticas": 100,
+      "seo": 100,
+      "lcpSegundos": 1.29,
+      "cls": 0,
+      "tbtMs": 0,
+      "pesoKB": 207,
+      "falhas": [
+        "network-dependency-tree-insight",
+        "render-blocking-insight"
+      ]
+    },
+    {
+      "rota": "/trabalhos",
+      "performance": 100,
+      "acessibilidade": 100,
+      "boasPraticas": 100,
+      "seo": 100,
+      "lcpSegundos": 1.42,
+      "cls": 0,
+      "tbtMs": 0,
+      "pesoKB": 183,
+      "falhas": [
+        "network-dependency-tree-insight",
+        "render-blocking-insight"
+      ]
+    },
+    {
+      "rota": "/sobre",
+      "performance": 100,
+      "acessibilidade": 100,
+      "boasPraticas": 100,
+      "seo": 100,
+      "lcpSegundos": 1.7,
+      "cls": 0,
+      "tbtMs": 0,
+      "pesoKB": 129,
+      "falhas": [
+        "network-dependency-tree-insight",
+        "render-blocking-insight"
+      ]
+    },
+    {
+      "rota": "/como-chegar",
+      "performance": 100,
+      "acessibilidade": 100,
+      "boasPraticas": 100,
+      "seo": 100,
+      "lcpSegundos": 1.4,
+      "cls": 0,
+      "tbtMs": 0,
+      "pesoKB": 69,
+      "falhas": [
+        "network-dependency-tree-insight",
+        "render-blocking-insight"
+      ]
+    },
+    {
+      "rota": "/contato",
+      "performance": 100,
+      "acessibilidade": 100,
+      "boasPraticas": 100,
+      "seo": 100,
+      "lcpSegundos": 1.4,
+      "cls": 0,
+      "tbtMs": 0,
+      "pesoKB": 72,
+      "falhas": [
+        "network-dependency-tree-insight",
+        "render-blocking-insight"
+      ]
+    }
+  ]
+}

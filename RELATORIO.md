@@ -4,15 +4,15 @@ Data: 22/11/2026. Versão avaliada: branch `main`.
 
 ## 1. Resumo
 
-Site completo em pt-BR com início, portfólio filtrável, sobre, como chegar com mapa, orçamento, páginas legais e 404.
-Backend próprio com validação, limite de tentativas, retenção automática de dados e 209 testes automatizados aprovados.
+Site completo em pt-BR com início, portfólio de 29 trabalhos filtrável por estilo, sobre, como chegar com mapa, orçamento, páginas legais e 404.
+Backend próprio com validação, limite de tentativas, retenção automática de dados e 210 testes automatizados aprovados.
 Lighthouse mobile: 100 em Performance, Acessibilidade, Boas Práticas e SEO nas cinco páginas principais, em servidor local.
 **Não foi publicado.** Domínio, Cloudflare, e-mail real, DNS e backup em nuvem dependem das suas contas e não foram testados em produção.
-Faltam de você: logo original, fotos de fineline, autorização das imagens e revisão jurídica. Nenhuma falha crítica ou alta está aberta.
+Logo, autorização das imagens e personagens foram confirmados pelo cliente. Nenhuma falha crítica ou alta está aberta.
 
 ## 2. Tabela de conformidade
 
-Contagem das 141 regras: **96 Atendidas, 13 Parciais, 0 Não atendidas e 32 Não se aplica**. Toda linha Parcial explica o que falta.
+Contagem das 141 regras: **97 Atendidas, 12 Parciais, 0 Não atendidas e 32 Não se aplica**. Toda linha Parcial explica o que falta.
 
 ### Design
 
@@ -80,7 +80,7 @@ Contagem das 141 regras: **96 Atendidas, 13 Parciais, 0 Não atendidas e 32 Não
 | PERF-04 | Não se aplica | Revisão | O único envio precisa da confirmação do servidor |
 | PERF-05 | Atendida | `dist/_astro` | JavaScript por página, 21 KB somando todas as páginas, antes da compressão. Nenhum terceiro antes do aceite |
 | PERF-06 | Atendida | `astro.config.mjs` | Páginas estáticas |
-| PERF-07 | Não se aplica | Revisão | 7 itens na galeria |
+| PERF-07 | Não se aplica | `src/scripts/galeria.ts` | 29 itens, exibidos de 13 em 13 com "Ver mais" |
 | PERF-08 | Atendida | `Base.astro` | Fontes próprias, 3 pesos, `font-display: swap` |
 | PERF-09 | Atendida | `formulario.ts` | Botão bloqueado durante o envio |
 | PERF-10 | Não se aplica | Revisão | Sem chat ou respostas em streaming |
@@ -139,7 +139,7 @@ Contagem das 141 regras: **96 Atendidas, 13 Parciais, 0 Não atendidas e 32 Não
 
 | Código | Status | Evidência | Observação |
 | --- | --- | --- | --- |
-| LGPD-01 | Atendida | `/privacidade`, `/termos` | Modelos. Exigem revisão jurídica |
+| LGPD-01 | Atendida | `/privacidade`, `/termos` | Textos aplicados ao estúdio, com LGPD, Marco Civil, CDC e resoluções da ANPD. Revisão por advogado é recomendada, não foi feita |
 | LGPD-02 | Atendida | `worker/pedidos.ts`, `api.test.ts` | Desmarcado, com data, versão e protocolo |
 | LGPD-03 | Atendida | `consentimento.spec.ts` | Recusar igual a Aceitar, categorias e link no rodapé |
 | LGPD-04 | Atendida | `consentimento.spec.ts` | 0 terceiros e 0 cookies antes do aceite |
@@ -149,7 +149,7 @@ Contagem das 141 regras: **96 Atendidas, 13 Parciais, 0 Não atendidas e 32 Não
 | LGPD-08 | Parcial | `worker/retencao.ts`, `docs/LGPD-OPERACAO.md` | Automático no banco. Na caixa de e-mail, a exclusão é manual |
 | LGPD-09 | Atendida | `/privacidade`, `docs/LGPD-OPERACAO.md` | Canal com prazo de 15 dias e procedimento |
 | LGPD-10 | Atendida | `/privacidade` | Canal de privacidade. Falta definir um e-mail dedicado, se desejar |
-| LGPD-11 | Parcial | `docs/PLANO-INCIDENTE.md` | Plano e comunicado prontos. Falta preencher os responsáveis |
+| LGPD-11 | Atendida | `docs/PLANO-INCIDENTE.md` | Plano, responsável e comunicado prontos |
 | LGPD-12 | Atendida | `validacao.ts`, `api.test.ts` | Bloqueio para menores de 18 por autodeclaração |
 | LGPD-13 | Atendida | `/privacidade` | Transferência internacional informada |
 
@@ -169,7 +169,7 @@ Contagem das 141 regras: **96 Atendidas, 13 Parciais, 0 Não atendidas e 32 Não
 
 | Código | Status | Evidência | Observação |
 | --- | --- | --- | --- |
-| IP-01 | Parcial | `LICENSES.md` | Fontes e código ok. Fotos e logo precisam da sua confirmação. Personagens de terceiros foram retirados |
+| IP-01 | Parcial | `LICENSES.md` | Fontes e código ok. Cliente confirmou autorização das fotos. Tatuagens de personagens de terceiros foram incluídas a pedido dele, que assumiu esse risco autoral |
 | IP-02 | Atendida | `LICENSES.md` | Nenhum logo de parceiro ou evento |
 | IP-03 | Atendida | `LICENSES.md` | Sem GPL. LGPL só na ferramenta de imagens, usada no build |
 
@@ -187,7 +187,7 @@ Contagem das 141 regras: **96 Atendidas, 13 Parciais, 0 Não atendidas e 32 Não
 
 | Código | Status | Evidência | Observação |
 | --- | --- | --- | --- |
-| EXT-01 | Atendida | `npm run verificar`, `npm run test:e2e` | 108 testes de API e 101 no navegador, em celular e desktop |
+| EXT-01 | Atendida | `npm run verificar`, `npm run test:e2e` | 109 testes de API e 101 no navegador, em celular e desktop |
 | EXT-02 | Parcial | `npm run db:testar-restauracao` | Restauração ensaiada localmente. Time Travel em nuvem não testado |
 | EXT-03 | Parcial | `wrangler.jsonc` | Três ambientes configurados. Homologação e produção ainda não foram criadas |
 | EXT-04 | Atendida | `site.spec.ts` | 360, 768 e 1280px sem rolagem horizontal |
@@ -251,6 +251,8 @@ Os testes reduzem o risco, mas não provam ausência total de falhas.
 | Aceite (data, versão, protocolo) | Comprovar ciência da política | Art. 7º, IX | 5 anos | Cloudflare D1 e e-mail |
 | Declaração de 18 anos | Evitar dados de menores | Art. 7º, IX | Não é armazenada, só validada no envio | Nenhum |
 | Hash do IP | Bloquear abuso | Art. 7º, IX | 48 horas sem novas tentativas | Cloudflare D1 |
+| Registro de acesso (IP cifrado, data e hora do envio) | Cumprir o Marco Civil, art. 15 | Art. 7º, II | 6 meses | Cloudflare D1 |
+| Fotos de clientes no portfólio | Divulgar o trabalho | Art. 7º, I | Enquanto a autorização valer | Site |
 | Medição de velocidade | Avaliar desempenho | Art. 7º, I | 400 dias, agregada e sem identificação | Cloudflare D1 |
 | Rascunho do formulário | Não perder o texto | Art. 7º, V | Até fechar a aba | Navegador do visitante |
 | Escolha de cookies | Respeitar a preferência | Art. 7º, IX | Até limpar o navegador | Navegador do visitante |
@@ -263,10 +265,10 @@ Ferramenta: Lighthouse 13.6.0, perfil móvel, 4G lento simulado e CPU 4x mais le
 
 | Página | Performance antes | Depois | LCP antes | LCP depois | CLS | Peso antes | Peso depois |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `/` | 100 | 100 | 1,66s | 1,28s | 0 | 362 KB | 208 KB |
-| `/trabalhos` | 99 | 100 | 2,16s | 1,41s | 0 | 232 KB | 138 KB |
-| `/sobre` | 100 | 100 | 1,68s | 1,69s | 0 | 129 KB | 129 KB |
-| `/como-chegar` | 100 | 100 | 1,41s | 1,39s | 0 | 69 KB | 69 KB |
+| `/` | 100 | 100 | 1,66s | 1,29s | 0 | 362 KB | 207 KB |
+| `/trabalhos` | 99 | 100 | 2,16s | 1,42s | 0 | 232 KB | 183 KB |
+| `/sobre` | 100 | 100 | 1,68s | 1,70s | 0 | 129 KB | 129 KB |
+| `/como-chegar` | 100 | 100 | 1,41s | 1,40s | 0 | 69 KB | 69 KB |
 | `/contato` | 100 | 100 | 1,40s | 1,40s | 0 | 72 KB | 72 KB |
 
 Na medição final, Acessibilidade, Boas Práticas e SEO ficaram em 100 nas cinco páginas. As páginas legais não passaram pelo Lighthouse, mas passaram no axe e nos testes de SEO.
@@ -275,21 +277,21 @@ Celular emulado em 360px, CPU 4x mais lenta (Playwright):
 
 | Rede | Página | LCP | CLS | INP |
 | --- | --- | --- | --- | --- |
-| 4G lento | `/` | 0,91s | 0 | 32ms |
-| 4G lento | `/trabalhos` | 0,99s | 0 | 32ms |
-| 4G lento | `/contato` | 0,73s | 0 | 32ms |
-| 3G | `/` | 2,00s | 0 | 32ms |
-| 3G | `/trabalhos` | 2,51s | 0 | 32ms |
+| 4G lento | `/` | 0,92s | 0 | 32ms |
+| 4G lento | `/trabalhos` | 1,00s | 0 | 40ms |
+| 4G lento | `/contato` | 0,74s | 0 | 32ms |
+| 3G | `/` | 1,97s | 0 | 32ms |
+| 3G | `/trabalhos` | 2,10s | 0 | 32ms |
 | 3G | `/contato` | 1,21s | 0 | 32ms |
 
-A galeria em 3G ficou 0,01s acima do limite de 2,5s. A meta do projeto no perfil móvel foi cumprida.
+Todas as páginas medidas ficaram dentro de LCP 2,5s, INP 200ms e CLS 0,1, inclusive em 3G.
 
 ## 6. Suposições
 
 - Stack: Astro, Cloudflare Workers, D1 e Resend, por custo baixo, uso comercial permitido no plano gratuito e teste local fiel à produção.
 - Endereço: usei Centro e CEP 32510-016, confirmados na Receita e no ViaCEP. O Google mostra Senhora de Fátima e CEP 32900-000.
 - Nome artístico "Júnior Sparcks". O nome civil do sócio, público no CNPJ, não foi exposto no site.
-- Prêmio Top Of Mind Brazil veio da bio de @7chakras_tattoo, sem ano ou comprovante.
+- Prêmio Top Of Mind Brazil: mencionado sem ano ou detalhe, a pedido do cliente.
 - Tatuadores são atendidos pelo motivo "Parceria entre tatuadores" no formulário.
 - Formulário só para maiores de 18 anos, por autodeclaração.
 - Prazos de guarda propostos: 30 dias, 12 meses, 5 anos, 48 horas e 400 dias.
@@ -299,31 +301,26 @@ A galeria em 3G ficou 0,01s acima do limite de 2,5s. A meta do projeto no perfil
 
 - **Critério "toda regra Atendida ou Não se aplica":** não dá para cumprir antes de publicar. As linhas Parciais dependem das suas contas, e marcá-las como Atendidas seria falso.
 - **LGPD-02:** mantive o checkbox, mas a base legal para responder um orçamento é procedimento preliminar a contrato, não consentimento. Assim, retirar o aceite não impede o estúdio de guardar o que a lei exige. O advogado deve validar.
-- **Personagens de terceiros:** Ghost Face, Dhalsim e Gaara ficaram fora, mesmo sendo trabalhos importantes, por risco de direito autoral. Podem voltar se você assumir esse risco.
+- **Marco Civil:** o documento não citava, mas o art. 15 pede guardar registros de acesso por 6 meses. Incluí isso para o formulário, com IP cifrado. Visitas comuns às páginas não são registradas, ponto a validar se houver revisão jurídica.
 
 ## 7. O que você precisa fazer
 
-**Antes de publicar**
-
-1. Enviar a **logo em alta resolução**. A disponível tem só 150x150px.
-2. Enviar **fotos de fineline**. O site anuncia o estilo, mas o portfólio coletado só tem blackwork e um estudo old school.
-3. Confirmar **autorização de imagem** das pessoas nas fotos e do retrato do tatuador.
-4. Levar **Política de Privacidade, Termos, Cookies e plano de incidente** para revisão de um advogado.
-5. Confirmar o **Prêmio Top Of Mind** e o **endereço**, e corrigir a ficha do Google se for o caso.
-6. Preencher os responsáveis em `docs/PLANO-INCIDENTE.md`.
-
 **Para publicar** (passo a passo no `README.md`)
 
-7. Criar contas na **Cloudflare** e na **Resend** e registrar o **domínio**.
-8. Criar os bancos, preencher os IDs e o domínio em `wrangler.jsonc`.
-9. Cadastrar `IP_HASH_SECRET`, `RESEND_API_KEY`, `EMAIL_DESTINO` e `EMAIL_REMETENTE`.
-10. Configurar no DNS: **SPF, DKIM e DMARC**.
-11. Ativar a proteção de dois fatores na Cloudflare, na Resend e no e-mail do estúdio.
+1. Criar contas na **Cloudflare** e na **Resend** e registrar o **domínio**.
+2. Criar os bancos, preencher os IDs e o domínio em `wrangler.jsonc`.
+3. Cadastrar `IP_HASH_SECRET`, `RESEND_API_KEY`, `EMAIL_DESTINO` e `EMAIL_REMETENTE`.
+4. Configurar no DNS: **SPF, DKIM e DMARC**.
+5. Ativar a proteção de dois fatores na Cloudflare, na Resend e no e-mail do estúdio.
+6. Confirmar o **endereço** e corrigir a ficha do Google, que mostra outro bairro e CEP.
 
 **Depois de publicar**
 
-12. Enviar um pedido real, repetir o Lighthouse e testar um restore do D1.
-13. Configurar `ALERTA_WEBHOOK_URL` para receber alertas.
-14. Apagar todo mês os pedidos vencidos da caixa de e-mail (`docs/LGPD-OPERACAO.md`).
+7. Enviar um pedido real, repetir o Lighthouse e testar um restore do D1.
+8. Configurar `ALERTA_WEBHOOK_URL` para receber alertas.
+9. Apagar todo mês os pedidos vencidos da caixa de e-mail (`docs/LGPD-OPERACAO.md`).
+10. Usar `docs/modelos/autorizacao-de-imagem.md` com os próximos clientes.
+
+**Recomendado:** os textos legais seguem as normas citadas, mas não substituem a revisão de um advogado.
 
 Não há chaves comprometidas a trocar. Como o site não tem pagamento, teste de invasão contratado é opcional.

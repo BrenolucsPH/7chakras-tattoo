@@ -15,20 +15,22 @@ Todo o material abaixo pertence ao estúdio ou às pessoas retratadas. Não tem 
 
 | Arquivo | Conteúdo | Origem | Situação |
 | --- | --- | --- | --- |
-| `src/assets/logo.png`, `public/favicon.png`, `public/apple-touch-icon.png` | Logo do estúdio | Foto de perfil de @7chakras.tattoo, 150x150px | Confirmar titularidade e enviar o arquivo original |
-| `src/assets/junior-sparcks.jpg` | Retrato do tatuador | Post de 24/08/2026 de @7chakras.tattoo | Confirmar autorização de uso da imagem |
-| `src/assets/trabalhos/poseidon.jpg` | Tatuagem | Post de 25/03/2026 | Confirmar autorização da pessoa tatuada |
-| `src/assets/trabalhos/tigre-samurai.jpg` | Tatuagem | Post de 19/12/2025 | Confirmar autorização da pessoa tatuada |
-| `src/assets/trabalhos/tigre-costas.jpg` | Tatuagem | Post de 28/08/2026 | Confirmar autorização da pessoa tatuada |
-| `src/assets/trabalhos/felino.jpg` | Tatuagem | Post de 10/11/2026 | Confirmar autorização da pessoa tatuada |
-| `src/assets/trabalhos/espirito-livre.jpg` | Tatuagem | Reel de 08/09/2026 | Confirmar autorização da pessoa tatuada |
-| `src/assets/trabalhos/caveira.jpg` | Tatuagem | Post de 04/09/2026 | Confirmar autorização da pessoa tatuada |
-| `src/assets/trabalhos/gueixa.jpg` | Decalque | Post de 31/08/2026 | Confirmar autorização da pessoa tatuada |
+| `src/assets/logo.png`, `public/favicon.png`, `public/apple-touch-icon.png` | Logo do estúdio | Foto de perfil de @7chakras.tattoo, 150x150px | Mantida pelo cliente nesta versão |
+| `src/assets/junior-sparcks.jpg` | Retrato do tatuador | Post de 24/08/2026 de @7chakras.tattoo | Autorizada, conforme o cliente |
+| `src/assets/trabalhos/poseidon.jpg` | Tatuagem | Post de 25/03/2026 | Autorizada, conforme o cliente |
+| `src/assets/trabalhos/tigre-samurai.jpg` | Tatuagem | Post de 19/12/2025 | Autorizada, conforme o cliente |
+| `src/assets/trabalhos/tigre-costas.jpg` | Tatuagem | Post de 28/08/2026 | Autorizada, conforme o cliente |
+| `src/assets/trabalhos/felino.jpg` | Tatuagem | Post de 10/11/2026 | Autorizada, conforme o cliente |
+| `src/assets/trabalhos/espirito-livre.jpg` | Tatuagem | Reel de 08/09/2026 | Autorizada, conforme o cliente |
+| `src/assets/trabalhos/caveira.jpg` | Tatuagem | Post de 04/09/2026 | Autorizada, conforme o cliente |
+| `src/assets/trabalhos/gueixa.jpg` | Decalque | Post de 31/08/2026 | Autorizada, conforme o cliente |
 | `public/og.jpg` | Imagem de compartilhamento | Composição da abertura do site | Mesma situação da foto Poseidon |
 
 Metadados das fotos, incluindo localização, foram removidos.
 
-Ficaram de fora do site, por retratarem personagens de terceiros protegidos por direito autoral: Ghost Face, Dhalsim e Gaara. A foto com a marca da Milênio Expo Tattoo também não foi usada.
+Os demais trabalhos em `src/assets/trabalhos/` vêm de @7chakras_tattoo, perfil do mesmo tatuador. O cliente confirmou que todas as pessoas autorizaram o uso da imagem.
+
+Ghost Face, Dhalsim, Gaara, Batman e outros personagens pertencem a seus titulares. Foram incluídos a pedido do cliente, que assumiu esse risco. A foto com a marca da Milênio Expo Tattoo não foi usada.
 
 Os ícones são traços simples desenhados para este projeto, em `src/components/Icone.astro`.
 
