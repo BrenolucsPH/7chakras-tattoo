@@ -111,7 +111,7 @@ async function tratarContato(request: Request, env: Env, ctx: ExecutionContext):
     );
   }
 
-  const pedido = await salvarPedido(env, validacao.dados);
+  const pedido = await salvarPedido(env, validacao.dados, ipDe(request));
   ctx.waitUntil(
     entregarPedido(env, pedido).catch((falha: unknown) => {
       registrar('erro', 'pedido.falha_entrega', {

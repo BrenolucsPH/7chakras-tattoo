@@ -1,6 +1,7 @@
 import type { Env } from './ambiente';
 import { nomeDoErro, registrar } from './log';
 import { buscarPendentes, entregarPedido } from './pedidos';
+import { DIAS_REGISTRO_ACESSO } from './registros';
 
 const HORA_MS = 60 * 60 * 1000;
 const DIA_MS = 24 * HORA_MS;
@@ -17,6 +18,7 @@ export interface ResumoRotina {
   aceitesExcluidos: number;
   limitesExcluidos: number;
   vitaisExcluidos: number;
+  registrosExcluidos: number;
   atrasados: number;
 }
 
@@ -26,7 +28,9 @@ export async function aplicarRetencao(env: Env, agora = new Date()): Promise<Omi
   const limiteLimites = Math.floor((agora.getTime() - PRAZOS.limitesHoras * HORA_MS) / 1000);
   const limiteVitais = new Date(agora.getTime() - PRAZOS.vitaisDias * DIA_MS).toISOString().slice(0, 10);
 
-  const [anonimizados, aceites, limites, vitais] = await env.DB.batch([
+  const limiteRegistros = new Date(agora.getTime() - DIAS_REGISTRO_ACESSO * DIA_MS).toISOString();
+
+  const [anonimizados, aceites, limites, vitais, registros] = await env.DB.batch([
     env.DB.prepare(
       `UPDATE pedidos SET status = 'expirado', nome = NULL, whatsapp = NULL, mensagem = NULL
        WHERE status = 'pendente' AND criado_em < ?1`,
@@ -34,6 +38,7 @@ export async function aplicarRetencao(env: Env, agora = new Date()): Promise<Omi
     env.DB.prepare('DELETE FROM pedidos WHERE expira_em <= ?1').bind(agora.toISOString()),
     env.DB.prepare('DELETE FROM limites WHERE atualizado_em < ?1').bind(limiteLimites),
     env.DB.prepare('DELETE FROM vitais WHERE dia < ?1').bind(limiteVitais),
+    env.DB.prepare('DELETE FROM registros_acesso WHERE em < ?1').bind(limiteRegistros),
   ]);
 
   return {
@@ -41,6 +46,7 @@ export async function aplicarRetencao(env: Env, agora = new Date()): Promise<Omi
     aceitesExcluidos: aceites?.meta.changes ?? 0,
     limitesExcluidos: limites?.meta.changes ?? 0,
     vitaisExcluidos: vitais?.meta.changes ?? 0,
+    registrosExcluidos: registros?.meta.changes ?? 0,
   };
 }
 

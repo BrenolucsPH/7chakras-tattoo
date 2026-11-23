@@ -9,6 +9,7 @@ import type { Env } from '../../worker/ambiente';
 import { montarEmail } from '../../worker/email';
 import worker from '../../worker/index';
 import { LIMITE_CONTATO, verificarLimite } from '../../worker/limites';
+import { decifrarIp } from '../../worker/registros';
 import { aplicarRetencao, executarRotina } from '../../worker/retencao';
 
 const env = ambienteDeTeste as unknown as Env;
@@ -76,6 +77,7 @@ beforeEach(async () => {
     env.DB.prepare('DELETE FROM pedidos'),
     env.DB.prepare('DELETE FROM limites'),
     env.DB.prepare('DELETE FROM vitais'),
+    env.DB.prepare('DELETE FROM registros_acesso'),
   ]);
 });
 
@@ -150,6 +152,19 @@ describe('POST /api/contato', () => {
     for (const dado of ['Maria', '99888', '998887766', 'leão', '198.51.100.77']) {
       expect(texto).not.toContain(dado);
     }
+  });
+
+  it('guarda o registro de acesso cifrado por 6 meses (Marco Civil)', async () => {
+    const resposta = await chamar(post('/api/contato', pedido, { 'CF-Connecting-IP': '198.51.100.44' }));
+    const { protocolo } = (await resposta.json()) as { protocolo: string };
+    const salvo = await env.DB.prepare('SELECT ip_cifrado, em FROM registros_acesso WHERE protocolo = ?1')
+      .bind(protocolo)
+      .first<{ ip_cifrado: string; em: string }>();
+    expect(salvo?.ip_cifrado).not.toContain('198.51');
+    expect(await decifrarIp(env, salvo?.ip_cifrado ?? '')).toBe('198.51.100.44');
+
+    const depois = new Date(new Date(salvo?.em ?? '').getTime() + 184 * 24 * 60 * 60 * 1000);
+    expect((await aplicarRetencao(env, depois)).registrosExcluidos).toBe(1);
   });
 
   it('guarda o IP apenas como hash', async () => {

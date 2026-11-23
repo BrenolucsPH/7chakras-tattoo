@@ -2,6 +2,7 @@ import { VERSAO_POLITICA, type Motivo, type PedidoValido } from '../shared/valid
 import type { Env } from './ambiente';
 import { enviarPedido, type PedidoParaEmail } from './email';
 import { registrar } from './log';
+import { registrarAcesso } from './registros';
 
 const CINCO_ANOS_MS = 5 * 365 * 24 * 60 * 60 * 1000;
 const ALFABETO = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
@@ -15,6 +16,7 @@ export function gerarProtocolo(): string {
 export async function salvarPedido(
   env: Env,
   dados: PedidoValido,
+  ip: string,
   agora = new Date(),
 ): Promise<PedidoParaEmail> {
   const protocolo = gerarProtocolo();
@@ -29,6 +31,7 @@ export async function salvarPedido(
     .bind(protocolo, dados.nome, dados.whatsapp, dados.motivo, dados.mensagem, em, VERSAO_POLITICA, expira)
     .run();
 
+  await registrarAcesso(env, protocolo, ip, em);
   return { protocolo, ...dados, aceite_em: em, versao_politica: VERSAO_POLITICA };
 }
 
