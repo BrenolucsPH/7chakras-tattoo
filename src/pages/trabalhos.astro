@@ -2,20 +2,20 @@
 import CartaoTrabalho from '../components/CartaoTrabalho.astro';
 import Icone from '../components/Icone.astro';
 import { ESTUDIO } from '../data/estudio';
-import { REGIOES, TRABALHOS, type Regiao } from '../data/trabalhos';
+import { FILTROS, ITENS_POR_VEZ, TRABALHOS, type Filtro } from '../data/trabalhos';
 import Base from '../layouts/Base.astro';
 
-const regioes = (Object.keys(REGIOES) as Regiao[]).filter((r) => TRABALHOS.some((t) => t.regiao === r));
+const filtros = (Object.keys(FILTROS) as Filtro[]).filter((f) => TRABALHOS.some((t) => t.filtros.includes(f)));
 ---
 
 <Base
   titulo="Trabalhos de blackwork e fineline | 7Chakras Tattoo"
-  descricao="Portfólio de Júnior Sparcks: braços, pernas e tronco em blackwork, feitos no ateliê 7Chakras em Igarapé (MG)."
+  descricao="Portfólio de Júnior Sparcks com tatuagens em blackwork, fineline e personagens, feitas no ateliê 7Chakras em Igarapé (MG)."
 >
   <div class="cabeca-pagina">
     <div class="conteiner">
       <h1>Trabalhos</h1>
-      <p class="introducao">Tatuagens feitas por {ESTUDIO.tatuador}. Filtre pela região do corpo.</p>
+      <p class="introducao">Tatuagens feitas por {ESTUDIO.tatuador}. Filtre por estilo.</p>
     </div>
   </div>
 
@@ -33,31 +33,34 @@ const regioes = (Object.keys(REGIOES) as Regiao[]).filter((r) => TRABALHOS.some(
           </div>
         ) : (
           <>
-            <div class="filtro" role="group" aria-label="Filtrar por região do corpo">
+            <div class="filtro" role="group" aria-label="Filtrar por estilo">
               <button class="filtro__botao" type="button" data-filtro="todos" aria-pressed="true">
                 Todos
               </button>
-              {regioes.map((regiao) => (
-                <button class="filtro__botao" type="button" data-filtro={regiao} aria-pressed="false">
-                  {REGIOES[regiao]}
+              {filtros.map((filtro) => (
+                <button class="filtro__botao" type="button" data-filtro={filtro} aria-pressed="false">
+                  {FILTROS[filtro]}
                 </button>
               ))}
             </div>
             <p class="filtro__total" role="status" data-filtro-total>
-              Mostrando {TRABALHOS.length} trabalhos
+              Mostrando {Math.min(ITENS_POR_VEZ, TRABALHOS.length)} de {TRABALHOS.length} trabalhos
             </p>
-            <ul class="grade-trabalhos" data-galeria>
+            <ul class="grade-trabalhos" data-galeria data-por-vez={ITENS_POR_VEZ}>
               {TRABALHOS.map((trabalho, i) => (
-                <CartaoTrabalho trabalho={trabalho} destaque={i === 0} prioridade={i === 0} ampliavel />
+                <CartaoTrabalho trabalho={trabalho} destaque={i === 0} prioridade={i === 0} oculto={i >= ITENS_POR_VEZ} ampliavel />
               ))}
             </ul>
+            <p class="fim-de-secao">
+              <button class="botao botao--contorno" type="button" data-ver-mais>Ver mais {Math.min(ITENS_POR_VEZ, TRABALHOS.length - ITENS_POR_VEZ)} trabalhos</button>
+            </p>
           </>
         )
       }
 
       <div class="fim-de-secao acoes">
         <a class="botao" href="/contato">Pedir orçamento</a>
-        <a class="link-acao" href={ESTUDIO.instagram} rel="noopener noreferrer">Ver fineline e mais no Instagram</a>
+        <a class="link-acao" href={ESTUDIO.instagram} rel="noopener noreferrer">Ver mais no Instagram</a>
       </div>
     </div>
   </section>

@@ -10,7 +10,7 @@ const perfis = {
 };
 const roteiros = [
   { rota: '/', alvo: '.menu-botao' },
-  { rota: '/trabalhos', alvo: '[data-filtro="perna"]' },
+  { rota: '/trabalhos', alvo: '[data-filtro="fineline"]' },
   { rota: '/contato', alvo: '#aceite' },
 ];
 

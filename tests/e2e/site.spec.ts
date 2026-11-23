@@ -150,15 +150,21 @@ test.describe('portfólio', () => {
 
   test('filtro por região mostra só os itens certos', async ({ page }) => {
     const visiveis = page.locator('.trabalho:visible');
-    await expect(visiveis).toHaveCount(7);
-    await page.getByRole('button', { name: 'Perna' }).click();
-    await expect(visiveis).toHaveCount(2);
-    await expect(page.getByRole('status')).toHaveText('Mostrando 2 trabalhos');
-    await expect(page.getByRole('button', { name: 'Perna' })).toHaveAttribute('aria-pressed', 'true');
-    await page.getByRole('button', { name: 'Tronco' }).click();
-    await expect(visiveis).toHaveCount(2);
+    await expect(visiveis).toHaveCount(13);
+    await page.getByRole('button', { name: 'Fineline' }).click();
+    await expect(visiveis).toHaveCount(9);
+    await expect(page.getByRole('status')).toHaveText('Mostrando 9 de 9 trabalhos');
+    await expect(page.locator('[data-ver-mais]')).toBeHidden();
+    await expect(page.getByRole('button', { name: 'Fineline' })).toHaveAttribute('aria-pressed', 'true');
+    await page.getByRole('button', { name: 'Personagens' }).click();
+    await expect(visiveis).toHaveCount(8);
     await page.getByRole('button', { name: 'Todos' }).click();
-    await expect(visiveis).toHaveCount(7);
+    await expect(visiveis).toHaveCount(13);
+    await page.locator('[data-ver-mais]').click();
+    await expect(visiveis).toHaveCount(26);
+    await page.locator('[data-ver-mais]').click();
+    await expect(visiveis).toHaveCount(29);
+    await expect(page.locator('[data-ver-mais]')).toBeHidden();
   });
 
   test('imagem amplia, navega por teclado e devolve o foco', async ({ page }) => {
@@ -167,23 +173,24 @@ test.describe('portfólio', () => {
     await page.keyboard.press('Enter');
     const dialogo = page.locator('dialog[open]');
     await expect(dialogo).toBeVisible();
-    await expect(dialogo.locator('[data-ampliada-posicao]')).toHaveText('1 de 7');
+    await expect(dialogo.locator('[data-ampliada-posicao]')).toHaveText('1 de 29');
     await expect
       .poll(() => dialogo.locator('img').evaluate((i: HTMLImageElement) => i.naturalWidth))
       .toBeGreaterThan(0);
     await page.keyboard.press('ArrowRight');
-    await expect(dialogo.locator('[data-ampliada-posicao]')).toHaveText('2 de 7');
+    await expect(dialogo.locator('[data-ampliada-posicao]')).toHaveText('2 de 29');
     await page.keyboard.press('ArrowLeft');
     await page.keyboard.press('ArrowLeft');
-    await expect(dialogo.locator('[data-ampliada-posicao]')).toHaveText('7 de 7');
+    await expect(dialogo.locator('[data-ampliada-posicao]')).toHaveText('29 de 29');
+    await page.keyboard.press('ArrowRight');
     await page.keyboard.press('Escape');
     await expect(page.locator('dialog[open]')).toHaveCount(0);
     await expect(primeiro).toBeFocused();
   });
 
   test('ampliação respeita o filtro ativo', async ({ page }) => {
-    await page.getByRole('button', { name: 'Perna' }).click();
+    await page.getByRole('button', { name: 'Fineline' }).click();
     await page.locator('.trabalho:visible [data-ampliar]').first().click();
-    await expect(page.locator('[data-ampliada-posicao]')).toHaveText('1 de 2');
+    await expect(page.locator('[data-ampliada-posicao]')).toHaveText('1 de 9');
   });
 });

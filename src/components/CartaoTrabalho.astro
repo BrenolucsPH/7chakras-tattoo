@@ -7,9 +7,10 @@ interface Props {
   destaque?: boolean;
   ampliavel?: boolean;
   prioridade?: boolean;
+  oculto?: boolean;
 }
 
-const { trabalho, destaque = false, ampliavel = false, prioridade = false } = Astro.props;
+const { trabalho, destaque = false, ampliavel = false, prioridade = false, oculto = false } = Astro.props;
 const ampliada = ampliavel
   ? await getImage({ src: trabalho.imagem, width: Math.min(1400, trabalho.imagem.width), format: 'webp', quality: 80 })
   : null;
@@ -19,7 +20,7 @@ const tamanhos = destaque
   : '(min-width: 1216px) 288px, (min-width: 768px) 23vw, 36vw';
 ---
 
-<li class:list={['trabalho', { 'trabalho--destaque': destaque }]} data-regiao={trabalho.regiao}>
+<li class:list={['trabalho', { 'trabalho--destaque': destaque }]} data-filtros={trabalho.filtros.join(' ')} hidden={oculto}>
   <a
     class="trabalho__link"
     href={ampliada ? ampliada.src : '/trabalhos'}

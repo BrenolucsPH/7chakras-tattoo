@@ -8,7 +8,8 @@ import Base from '../layouts/Base.astro';
 import retrato from '../assets/junior-sparcks.jpg';
 import poseidon from '../assets/trabalhos/poseidon.jpg';
 
-const destaques = TRABALHOS.filter((t) => t.id !== 'poseidon' && t.id !== 'gueixa').slice(0, 5);
+const IDS_DESTAQUE = ['tigre-samurai', 'ghost-face', 'floral-antebraco', 'nefertiti', 'libelula'];
+const destaques = IDS_DESTAQUE.flatMap((id) => TRABALHOS.filter((t) => t.id === id));
 ---
 
 <Base
@@ -76,7 +77,7 @@ const destaques = TRABALHOS.filter((t) => t.id !== 'poseidon' && t.id !== 'gueix
       <div class="pilha">
         <h2 id="titulo-sobre">{ESTUDIO.tatuador}</h2>
         <p class="introducao">
-          O tatuador à frente da 7Chakras, premiado em blackwork e fineline na Milênio Expo Tattoo em 2026.
+          O tatuador à frente da 7Chakras, premiado em blackwork e fineline na Milênio Expo Tattoo em 2026 e com o Prêmio Top Of Mind Brazil.
         </p>
         <p>
           O atendimento é privado e com hora marcada, em um ambiente limpo, pensado para a sua autoestima e para a
