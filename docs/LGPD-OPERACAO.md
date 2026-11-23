@@ -1,6 +1,6 @@
 # Rotina de privacidade do estúdio
 
-Modelo operacional. Precisa de revisão jurídica antes de ser adotado.
+Rotina adotada pela 7 Chakras Tattoo Studio LTDA.
 
 ## O que o sistema faz sozinho
 
@@ -10,6 +10,7 @@ A cada 15 minutos, o site:
 - apaga nome, WhatsApp e mensagem assim que o e-mail é entregue;
 - anonimiza pedidos não entregues após 30 dias;
 - exclui códigos derivados de IP após 48 horas sem novas tentativas;
+- exclui registros de acesso do formulário após 6 meses (Marco Civil, art. 15);
 - exclui registros de aceite após 5 anos;
 - exclui medições de velocidade após 400 dias.
 
@@ -37,9 +38,13 @@ Faça o mesmo com conversas de orçamento no WhatsApp que não viraram atendimen
 
 5. Responda em até 15 dias e anote data, pedido e resposta, sem copiar dados desnecessários.
 
+### Ordem judicial sobre registros de acesso
+
+O IP fica cifrado. Só abra com ordem judicial, usando `scripts/abrir-registro.mjs` e o `IP_HASH_SECRET`.
+
 ### Foto de cliente no portfólio
 
-Publique apenas com autorização da pessoa, de preferência por escrito. Se ela pedir a retirada, remova o item de `src/data/trabalhos.ts`, apague a foto e publique o site de novo.
+Publique apenas com autorização da pessoa. Para os próximos clientes, use [o modelo de autorização](modelos/autorizacao-de-imagem.md). Se ela pedir a retirada, remova o item de `src/data/trabalhos.ts`, apague a foto e publique o site de novo.
 
 ## Quando mudar a política
 

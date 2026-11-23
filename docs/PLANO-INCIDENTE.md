@@ -1,21 +1,21 @@
 # Plano de resposta a incidente de dados
 
-Modelo operacional. Precisa de revisão jurídica antes de ser adotado.
+Plano adotado pela 7 Chakras Tattoo Studio LTDA.
 
 ## Responsáveis
 
 | Função | Pessoa | Contato |
 | --- | --- | --- |
-| Responsável pelo incidente | PREENCHER | PREENCHER |
-| Suporte técnico | PREENCHER | PREENCHER |
-| Assessoria jurídica | PREENCHER | PREENCHER |
+| Responsável pelo incidente | Júnior Sparcks | WhatsApp (31) 99880-7642 |
+| Suporte técnico | Quem mantém o site | Anotar quando contratar |
+| Assessoria jurídica | Contador ou advogado da empresa | Anotar se houver |
 
 ## Primeira hora
 
 1. Anote data e hora em que soube do problema. O prazo legal conta a partir daqui.
 2. Conte o mínimo de pessoas necessário e não apague registros.
 3. Contenha o problema:
-   - troque `RESEND_API_KEY` e `IP_HASH_SECRET` com `npx wrangler secret put NOME --env producao`;
+   - troque `RESEND_API_KEY` e `IP_HASH_SECRET` com `npx wrangler secret put NOME --env producao`. Guarde o `IP_HASH_SECRET` antigo em local seguro por 6 meses, pois ele abre os registros de acesso já gravados;
    - revogue tokens de API na Cloudflare e na Resend;
    - troque senhas e ative dois fatores na Cloudflare, na Resend e no e-mail do estúdio;
    - se necessário, retire o formulário do ar removendo `RESEND_API_KEY`. O site passa a orientar o contato pelo WhatsApp.
